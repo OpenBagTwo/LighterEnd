@@ -1,11 +1,21 @@
 package io.github.openbagtwo.lighterend.registries;
 
 import io.github.openbagtwo.lighterend.LighterEnd;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.level.block.sounds.BlockSoundCollection;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 
 public class LighterEndSounds {
 
@@ -84,18 +94,50 @@ public class LighterEndSounds {
   public static final Holder<SoundEvent> SHADOW_MUSIC = registerReference(
       "music.shadow");
 
+  public static final Map<String, BlockSoundSet> WOOD_SOUND_SETS = List.of(
+          "tenanea",
+          "umbrella",
+          "end_lotus",
+          "mossy_glowshroom",
+          "dragon_tree"
+      ).stream()
+      .map(name -> List.of(name + "_log", name + "_hanging_sign")).flatMap(List::stream)
+      .collect(Collectors.toMap(Function.identity(), LighterEndSounds::createBlockSoundSet));
+
 
   public static SoundEvent register(String name) {
     Identifier id = LighterEnd.of(name);
-    return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
+    return Registry.register(BuiltInRegistries.SOUND_EVENT, id,
+        SoundEvent.createVariableRangeEvent(id));
   }
 
   public static Holder.Reference<SoundEvent> registerReference(String name) {
     Identifier id = LighterEnd.of(name);
-    return Registry.registerForHolder(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
+    return Registry.registerForHolder(BuiltInRegistries.SOUND_EVENT, id,
+        SoundEvent.createVariableRangeEvent(id));
+  }
+
+  private static BlockSoundSet createBlockSoundSet(String name) {
+
+    return new BlockSoundSet(
+        BlockSoundCollection.createIds(LighterEnd.of(name)).map(
+            id -> Optional.of(
+                Registry.registerForHolder(
+                    BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id)
+                )
+            )
+        )
+    );
+  }
+
+  public static ResourceKey<BlockSoundSet> key(String name) {
+    return ResourceKey.create(Registries.BLOCK_SOUND_SET, LighterEnd.of(name));
   }
 
   public static void initialize() {
   }
 
+  public static void bootstrap(BootstrapContext<BlockSoundSet> registry) {
+    WOOD_SOUND_SETS.forEach((name, soundSet) -> registry.register(key(name), soundSet));
+  }
 }

@@ -8,17 +8,13 @@ import io.github.openbagtwo.lighterend.registries.LighterEndItems;
 import io.github.openbagtwo.lighterend.registries.LighterEndSounds;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
@@ -35,7 +31,6 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
-import net.minecraft.world.level.block.sounds.BlockSoundCollection;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
@@ -77,11 +72,26 @@ public class Wood {
     private final ResourceKey<BlockSoundSet> logSounds;
 
     public WoodSet(String name, MapColor barkColor, MapColor woodColor) {
+      this(name,
+          barkColor,
+          woodColor,
+          LighterEndSounds.key(name + "_log"),
+          LighterEndSounds.key(name + "_hanging_sign")
+      );
+    }
+
+    public WoodSet(
+        String name,
+        MapColor barkColor,
+        MapColor woodColor,
+        ResourceKey<BlockSoundSet> logSounds,
+        ResourceKey<BlockSoundSet> hangingSignSounds
+    ) {
       this.baseName = name;
       this.woodColor = woodColor;
 
-      this.woodType = createWoodType(baseName);
-      this.logSounds = createWoodSoundGroup(baseName + "_log");
+      this.woodType = createWoodType(baseName, logSounds, hangingSignSounds);
+      this.logSounds = logSounds;
 
       log = LighterEndBlocks.registerSpecialBlockItem(
           baseName + "_log",
@@ -455,19 +465,22 @@ public class Wood {
     }
   }
 
-  public static WoodType createWoodType(String name) {
-    ResourceKey<BlockSoundSet> soundGroup = createWoodSoundGroup(name);
-
+  public static WoodType createWoodType(
+      String name,
+      ResourceKey<BlockSoundSet> logSounds,
+      ResourceKey<BlockSoundSet> hangingSignSounds
+  ) {
     return (new WoodTypeBuilder())
-        .blockSoundSet(soundGroup)
-        .hangingSignBlockSoundSet(createWoodSoundGroup(name + "_hanging_sign"))
+        .blockSoundSet(logSounds)
+        .hangingSignBlockSoundSet(hangingSignSounds)
         .fenceGateCloseSound(LighterEndSounds.register("block." + name + "_fence_gate.close"))
         .fenceGateOpenSound(LighterEndSounds.register("block." + name + "_fence_gate.open"))
-        .build(LighterEnd.of(name), createWoodSetType(name, soundGroup));
+        .build(LighterEnd.of(name), createWoodSetType(name, logSounds));
   }
 
-  private static BlockSetType createWoodSetType(String name,
-      ResourceKey<BlockSoundSet> soundGroup) {
+  private static BlockSetType createWoodSetType(
+      String name, ResourceKey<BlockSoundSet> soundGroup
+  ) {
     return (new BlockSetTypeBuilder())
         .openableByHand(true)
         .openableByWindCharge(true)
@@ -486,27 +499,5 @@ public class Wood {
 
   }
 
-  private static ResourceKey<BlockSoundSet> createWoodSoundGroup(String name) {
-
-    BlockSoundSet soundSet = new BlockSoundSet(
-        1.0F,
-        1.0F,
-        BlockSoundCollection.createIds(LighterEnd.of(name)).map(
-            id -> Optional.of(
-                Registry.registerForHolder(
-                    BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id)
-                )
-            )
-        )
-    );
-
-    ResourceKey<BlockSoundSet> key = ResourceKey.create(
-        Registries.BLOCK_SOUND_SET, LighterEnd.of(name)
-    );
-
-//    Registry.register(Registries.BLOCK_SOUND_SET, key, soundSet);
-
-    return key;
-  }
 
 }

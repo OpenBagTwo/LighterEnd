@@ -180,9 +180,7 @@ public class LighterEndBlocks {
       false
   );
   public static WoodSet TENANEA = new WoodSet(
-      "tenanea",
-      MapColor.TERRACOTTA_YELLOW,
-      MapColor.COLOR_MAGENTA
+      "tenanea", MapColor.TERRACOTTA_YELLOW, MapColor.COLOR_MAGENTA
   );
   public static Block TENANEA_LEAVES = registerSpecialBlockItem(
       "tenanea_leaves",
@@ -254,8 +252,9 @@ public class LighterEndBlocks {
       settings -> new FlowerPotBlock(UMBRELLA_TREE_SAPLING, applyFlowerPotSettings(settings)),
       false
   );
-  public static WoodSet UMBRELLA = new WoodSet("umbrella", MapColor.COLOR_BLUE,
-      MapColor.COLOR_GREEN);
+  public static WoodSet UMBRELLA = new WoodSet(
+      "umbrella", MapColor.COLOR_BLUE, MapColor.COLOR_GREEN
+  );
   public static Block UMBRELLA_MEMBRANE = register("umbrella_membrane", UmbrellaMembrane::new);
 
   public static final Block CHARNIA_CYAN = registerSpecialBlockItem(
@@ -361,8 +360,9 @@ public class LighterEndBlocks {
       )
   );
 
-  public static final WoodSet LOTUS = new WoodSet("end_lotus", MapColor.COLOR_LIGHT_BLUE,
-      MapColor.COLOR_CYAN);
+  public static final WoodSet LOTUS = new WoodSet(
+      "end_lotus", MapColor.COLOR_LIGHT_BLUE, MapColor.COLOR_CYAN
+  );
 
   public static final Block GLOWSHROOM_SAPLING = registerSpecialBlockItem(
       "mossy_glowshroom_sapling",
@@ -382,9 +382,8 @@ public class LighterEndBlocks {
       false
   );
   public static final WoodSet GLOWSHROOM = new WoodSet(
-      "mossy_glowshroom",
-      MapColor.COLOR_GRAY,
-      MapColor.WOOD);
+      "mossy_glowshroom", MapColor.COLOR_GRAY, MapColor.WOOD
+  );
   public static final Block GLOWSHROOM_CAP = register("mossy_glowshroom_cap", GlowshroomCap::new);
   public static final Block GLOWSHROOM_HYMENOPHORE = register(
       "mossy_glowshroom_hymenophore",
@@ -679,8 +678,9 @@ public class LighterEndBlocks {
       settings -> new FlowerPotBlock(DRAGON_SAPLING, applyFlowerPotSettings(settings)),
       false
   );
-  public static WoodSet DRAGON = new WoodSet("dragon_tree", MapColor.COLOR_BLACK,
-      MapColor.COLOR_PURPLE);
+  public static WoodSet DRAGON = new WoodSet(
+      "dragon_tree", MapColor.COLOR_BLACK, MapColor.COLOR_PURPLE
+  );
   public static Block DRAGON_LEAVES = registerSpecialBlockItem(
       "dragon_tree_leaves",
       settings -> new TintedParticleLeavesBlock(

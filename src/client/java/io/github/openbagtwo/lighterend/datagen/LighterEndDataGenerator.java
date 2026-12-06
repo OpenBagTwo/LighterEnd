@@ -1,6 +1,7 @@
 package io.github.openbagtwo.lighterend.datagen;
 
 import io.github.openbagtwo.lighterend.registries.LighterEndBiomes;
+import io.github.openbagtwo.lighterend.registries.LighterEndSounds;
 import io.github.openbagtwo.lighterend.registries.LighterEndTrimming;
 import io.github.openbagtwo.lighterend.world.LighterEndConfiguredFeatures;
 import io.github.openbagtwo.lighterend.world.LighterEndPlacedFeatures;
@@ -50,5 +51,6 @@ public class LighterEndDataGenerator implements DataGeneratorEntrypoint {
         LighterEndWorldGen::bootstrap
     );
     registryBuilder.add(Registries.TRIM_MATERIAL, LighterEndTrimming::bootstrap);
+    registryBuilder.add(Registries.BLOCK_SOUND_SET, LighterEndSounds::bootstrap);
   }
 }

@@ -23,6 +23,7 @@ public class RegistryProvider extends FabricDynamicRegistryProvider {
     entries.addAll(registries.lookupOrThrow(Registries.PLACED_FEATURE));
     entries.addAll(registries.lookupOrThrow(Registries.BIOME));
     entries.addAll(registries.lookupOrThrow(Registries.TRIM_MATERIAL));
+    entries.addAll(registries.lookupOrThrow(Registries.BLOCK_SOUND_SET));
   }
 
   @Override
