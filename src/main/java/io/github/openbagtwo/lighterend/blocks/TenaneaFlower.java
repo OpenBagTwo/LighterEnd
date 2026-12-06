@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.GrowingPlantHeadBlock;
 import net.minecraft.world.level.block.MultifaceBlock;
 import net.minecraft.world.level.block.NetherVines;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -40,7 +40,7 @@ public class TenaneaFlower extends GrowingPlantHeadBlock {
             .noCollision()
             .instabreak()
             .noOcclusion()
-            .sound(SoundType.GRASS)
+            .sound(BlockSoundSets.GRASS)
             .pushReaction(PushReaction.POPPED)
             .offsetType(OffsetType.NONE)
             .ignitedByLava()

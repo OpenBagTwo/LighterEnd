@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -57,7 +57,7 @@ public class Fur extends Block implements SimpleWaterloggedBlock {
             .pushReaction(PushReaction.POPPED)
             .lightLevel(bs -> luminance)
             .ignitedByLava()
-            .sound(wet ? SoundType.WET_GRASS : SoundType.GRASS)
+            .sound(wet ? BlockSoundSets.WET_GRASS : BlockSoundSets.GRASS)
     );
     registerDefaultState(
         defaultBlockState().setValue(WATERLOGGED, false).setValue(FACING, Direction.UP));
@@ -77,7 +77,7 @@ public class Fur extends Block implements SimpleWaterloggedBlock {
 
   @Override
   protected FluidState getFluidState(BlockState state) {
-    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
   }
 
   @Override

@@ -63,11 +63,11 @@ import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.RedStoneOreBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TintedParticleLeavesBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.WeatheringCopperCollection;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -81,7 +81,7 @@ public class LighterEndBlocks {
   public static final Block AURORA_CRYSTAL = register("aurora_crystal", AuroraCrystal::new);
   public static final Block ENDER_BLOCK = register("ender_block", settings -> new Block(
       settings.instrument(NoteBlockInstrument.IRON_XYLOPHONE).mapColor(MapColor.WARPED_WART_BLOCK)
-          .strength(5F, 6F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+          .strength(5F, 6F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
   public static final Material VIOLECITE = new Material("violecite", MapColor.TERRACOTTA_BLACK);
   public static final Block MISSING_TILE = register("missing_tile", settings -> new Block(
       settings.instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
@@ -393,7 +393,7 @@ public class LighterEndBlocks {
               .mapColor(MapColor.COLOR_LIGHT_BLUE)
               .strength(1.0F)
               .lightLevel((bs) -> 15)
-              .sound(SoundType.WART_BLOCK)
+              .sound(BlockSoundSets.WART_BLOCK)
       )
   );
   public static final Block GLOWSHROOM_FUR = registerSpecialBlockItem(
@@ -465,7 +465,7 @@ public class LighterEndBlocks {
           settings
               .noCollision()
               .strength(1.0F)
-              .sound(SoundType.STONE)
+              .sound(BlockSoundSets.STONE)
               .pushReaction(PushReaction.POPPED)
       )
   );
@@ -491,7 +491,7 @@ public class LighterEndBlocks {
           .requiresCorrectToolForDrops()
           .pushReaction(PushReaction.POPPED)
           .strength(2.5F)
-          .sound(SoundType.CHAIN)
+          .sound(BlockSoundSets.CHAIN)
   );
 
   public static final WeatheringCopperCollection<Item> COPPER_CHANDELIER_ITEMS = WeatheringCopperCollection.registerItems(
@@ -512,7 +512,7 @@ public class LighterEndBlocks {
               .instrument(NoteBlockInstrument.CHIME)
               .friction(0.95F)
               .strength(0.75F)
-              .sound(SoundType.GLASS)
+              .sound(BlockSoundSets.GLASS)
               .requiresCorrectToolForDrops()
               .noOcclusion()
       )
@@ -526,7 +526,7 @@ public class LighterEndBlocks {
               .instrument(NoteBlockInstrument.CHIME)
               .friction(0.95F)
               .strength(0.75F)
-              .sound(SoundType.GLASS)
+              .sound(BlockSoundSets.GLASS)
               .requiresCorrectToolForDrops()
               .noOcclusion()
       )
@@ -540,7 +540,7 @@ public class LighterEndBlocks {
               .instrument(NoteBlockInstrument.CHIME)
               .friction(0.95F)
               .strength(0.75F)
-              .sound(SoundType.GLASS)
+              .sound(BlockSoundSets.GLASS)
               .requiresCorrectToolForDrops()
               .noOcclusion()
       )
@@ -549,6 +549,7 @@ public class LighterEndBlocks {
   public static final Block END_STONE_REDSTONE_ORE = register(
       "end_stone_redstone_ore",
       settings -> new RedStoneOreBlock(
+          UniformInt.of(1, 5),
           settings
               .mapColor(MapColor.SAND)
               .strength(4.5F, 9.0F)
@@ -562,6 +563,7 @@ public class LighterEndBlocks {
   public static final Block UMBRALITH_REDSTONE_ORE = register(
       "umbralith_redstone_ore",
       settings -> new RedStoneOreBlock(
+          UniformInt.of(1, 5),
           settings
               .mapColor(MapColor.COLOR_BLACK)
               .strength(4.5F, 9.0F)
@@ -846,7 +848,7 @@ public class LighterEndBlocks {
     return settings
         .strength(0.2F)
         .randomTicks()
-        .sound(SoundType.GRASS)
+        .sound(BlockSoundSets.GRASS)
         .noOcclusion()
         .isValidSpawn(Blocks::ocelotOrParrot)
         .isSuffocating(Blocks::never)

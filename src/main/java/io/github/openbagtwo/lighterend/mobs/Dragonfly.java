@@ -19,7 +19,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
-import net.minecraft.world.entity.ai.control.LookControl;
+import net.minecraft.world.entity.ai.control.StandardLookControl;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.FollowParentGoal;
@@ -104,8 +104,8 @@ public class Dragonfly extends Animal {
   }
 
   @Override
-  protected void checkFallDamage(double heightDifference, boolean onGround, BlockState state,
-      BlockPos landedPosition) {
+  protected void checkFallDamage(
+      final boolean onGround, final BlockState onState, final BlockPos pos) {
   }
 
   @Override
@@ -147,7 +147,7 @@ public class Dragonfly extends Animal {
     return Mth.nextFloat(random, 0.25F, 0.5F);
   }
 
-  static class DragonflyLookControl extends LookControl {
+  static class DragonflyLookControl extends StandardLookControl {
 
     DragonflyLookControl(Mob entity) {
       super(entity);

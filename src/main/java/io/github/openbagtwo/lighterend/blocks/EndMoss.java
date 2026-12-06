@@ -15,7 +15,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableFeaturePlacerBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -39,7 +39,7 @@ public class EndMoss extends BonemealableFeaturePlacerBlock {
             .instrument(NoteBlockInstrument.BASEDRUM)
             .requiresCorrectToolForDrops()
             .strength(1.5F, 4.5F)
-            .sound(SoundType.NYLIUM)
+            .sound(BlockSoundSets.NYLIUM)
             .ignitedByLava()
             .randomTicks()
     );

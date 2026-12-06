@@ -21,16 +21,15 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.MapColor;
@@ -50,7 +49,7 @@ public class HydrothermalVent extends BaseEntityBlock implements LiquidBlockCont
     super(
         settings
             .instrument(NoteBlockInstrument.BASEDRUM)
-            .sound(SoundType.STONE)
+            .sound(BlockSoundSets.STONE)
             .requiresCorrectToolForDrops()
             .strength(1.5F, 6.0F)
             .pushReaction(PushReaction.POPPED)
@@ -81,7 +80,7 @@ public class HydrothermalVent extends BaseEntityBlock implements LiquidBlockCont
       BlockGetter world,
       BlockPos pos,
       BlockState state,
-      Fluid fluid
+      FluidState fluid
   ) {
     return false;
   }
@@ -138,7 +137,7 @@ public class HydrothermalVent extends BaseEntityBlock implements LiquidBlockCont
 
   @Override
   public FluidState getFluidState(BlockState state) {
-    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
   }
 
   @Override

@@ -7,7 +7,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SlimeBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -18,7 +18,7 @@ public class UmbrellaMembrane extends SlimeBlock {
   private static final OpenSimplexNoise NOISE = new OpenSimplexNoise(0);
 
   public UmbrellaMembrane(Properties settings) {
-    super(settings.friction(0.8F).sound(SoundType.SLIME_BLOCK).noOcclusion());
+    super(settings.friction(0.8F).sound(BlockSoundSets.SLIME_BLOCK).noOcclusion());
   }
 
   @Override
@@ -30,7 +30,8 @@ public class UmbrellaMembrane extends SlimeBlock {
   }
 
   @Override
-  protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> stateManager) {
+  protected void createBlockStateDefinition(
+      StateDefinition.Builder<Block, BlockState> stateManager) {
     stateManager.add(COLOR);
   }
 

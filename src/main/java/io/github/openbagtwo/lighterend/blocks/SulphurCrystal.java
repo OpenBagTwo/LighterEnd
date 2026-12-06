@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -43,7 +43,7 @@ public class SulphurCrystal extends Block implements SimpleWaterloggedBlock, Liq
     super(
         settings
             .mapColor(MapColor.COLOR_YELLOW)
-            .sound(SoundType.GLASS)
+            .sound(BlockSoundSets.GLASS)
             .pushReaction(PushReaction.POPPED)
     );
   }
@@ -76,7 +76,7 @@ public class SulphurCrystal extends Block implements SimpleWaterloggedBlock, Liq
 
   @Override
   public @NotNull FluidState getFluidState(BlockState state) {
-    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
   }
 
   @Override

@@ -17,7 +17,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
@@ -51,7 +51,7 @@ public class Agave extends Block {
             .pushReaction(PushReaction.POPPED)
             .instrument(NoteBlockInstrument.BASS)
             .strength(2.0F, 3.0F)
-            .sound(SoundType.GRASS)
+            .sound(BlockSoundSets.GRASS)
             .forceSolidOn()
             .ignitedByLava()
     );
@@ -162,7 +162,7 @@ public class Agave extends Block {
           settings
               .mapColor(MapColor.WARPED_WART_BLOCK)
               .strength(1.0F)
-              .sound(SoundType.FROGLIGHT)
+              .sound(BlockSoundSets.FROGLIGHT)
               .lightLevel((bs) -> 15)
       );
       registerDefaultState(stateDefinition.any().setValue(NATURAL, false));

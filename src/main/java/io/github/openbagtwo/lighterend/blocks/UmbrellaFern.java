@@ -10,9 +10,9 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.DoublePlantBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TallFlowerBlock;
 import net.minecraft.world.level.block.TallGrassBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -27,7 +27,7 @@ public class UmbrellaFern extends TallGrassBlock {
             .noCollision()
             .instabreak()
             .noOcclusion()
-            .sound(SoundType.GRASS)
+            .sound(BlockSoundSets.GRASS)
             .pushReaction(PushReaction.POPPED)
             .offsetType(OffsetType.XZ)
             .ignitedByLava()
@@ -76,7 +76,7 @@ public class UmbrellaFern extends TallGrassBlock {
               .noCollision()
               .instabreak()
               .noOcclusion()
-              .sound(SoundType.GRASS)
+              .sound(BlockSoundSets.GRASS)
               .pushReaction(PushReaction.POPPED)
               .offsetType(OffsetType.NONE)
               .ignitedByLava()

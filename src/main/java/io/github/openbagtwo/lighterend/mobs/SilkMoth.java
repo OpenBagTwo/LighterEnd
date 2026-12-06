@@ -22,7 +22,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
-import net.minecraft.world.entity.ai.control.LookControl;
+import net.minecraft.world.entity.ai.control.StandardLookControl;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.FollowParentGoal;
@@ -73,11 +73,11 @@ public class SilkMoth extends Animal {
   public SilkMoth(EntityType<? extends SilkMoth> entityType, Level world) {
     super(entityType, world);
     this.moveControl = new FlyingMoveControl(this, 20, true);
-    this.lookControl = new LookControl(this);
+    this.lookControl = new StandardLookControl(this);
     this.setPathfindingMalus(PathType.FIRE_IN_NEIGHBOR, -1.0F);
     this.setPathfindingMalus(PathType.WATER, -1.0F);
     this.setPathfindingMalus(PathType.WATER_BORDER, 16.0F);
-    this.setPathfindingMalus(PathType.COCOA, -1.0F);
+    this.setPathfindingMalus(PathType.AVOID_IN_AIR, -1.0F);
     this.setPathfindingMalus(PathType.FENCE, -1.0F);
     this.xpReward = 1;
   }
@@ -179,8 +179,8 @@ public class SilkMoth extends Animal {
   }
 
   @Override
-  protected void checkFallDamage(double heightDifference, boolean onGround, BlockState state,
-      BlockPos landedPosition) {
+  protected void checkFallDamage(
+      final boolean onGround, final BlockState onState, final BlockPos pos) {
   }
 
   @Override

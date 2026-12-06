@@ -46,7 +46,9 @@ public class Megalake extends Structure {
 
     int x = chunkPos.getBlockX(Mth.nextInt(random, 4, 12));
     int z = chunkPos.getBlockZ(Mth.nextInt(random, 4, 12));
-    int y = chunkGenerator.getBaseHeight(x, z, Types.WORLD_SURFACE_WG, levelHeightAccessor, rState);
+    int y = chunkGenerator.getFirstOccupiedHeight(
+        x, z, Types.WORLD_SURFACE_WG, levelHeightAccessor, rState
+    );
 
     if (y > 5) {
       Holder<Biome> biome = getNoiseBiome(chunkGenerator, rState, x >> 2, y >> 2, z >> 2);

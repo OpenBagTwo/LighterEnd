@@ -1,7 +1,7 @@
 package io.github.openbagtwo.lighterend.mobs.models;
 
+import io.github.openbagtwo.lighterend.utils.BabyModelTransform;
 import java.util.Set;
-import net.minecraft.client.model.BabyModelTransform;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartNames;

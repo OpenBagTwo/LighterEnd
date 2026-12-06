@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -47,7 +47,7 @@ public class Polypore extends Block {
             .noCollision()
             .destroyTime(0.2F)
             .lightLevel(bs -> luminance)
-            .sound(SoundType.WOOD)
+            .sound(BlockSoundSets.WOOD)
     );
     registerDefaultState(defaultBlockState().setValue(FACING, Direction.UP));
   }

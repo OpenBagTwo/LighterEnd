@@ -142,7 +142,7 @@ public class UmbralithArch implements Feature {
       }).setSource(sdf);
       sdf = new SDFDisplace().setFunction(vec -> {
         float offset = vec.y() / bigRadius - 0.5F;
-        return Mth.clamp(offset * 3, -10F, 0F);
+        return Math.clamp(offset * 3, -10F, 0F);
       }).setSource(sdf);
 
       float side = (bigRadius + 2.5F) * 2;

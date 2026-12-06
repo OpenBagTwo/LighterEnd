@@ -3,7 +3,7 @@ package io.github.openbagtwo.lighterend.blocks;
 import io.github.openbagtwo.lighterend.registries.LighterEndBlocks;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -20,7 +20,7 @@ public class GlowshroomCap extends Block {
             .mapColor(MapColor.WOOD)
             .instrument(NoteBlockInstrument.BASS)
             .strength(2.0F)
-            .sound(SoundType.WOOD)
+            .sound(BlockSoundSets.WOOD)
     );
     this.registerDefaultState(this.stateDefinition.any().setValue(TRANSITION, false));
   }

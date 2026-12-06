@@ -31,7 +31,7 @@ public class SDFCappedCone extends SDF.Primitive {
     float k2y = 2 * height;
     float cax = qx - Math.min(qx, (y < 0F) ? radius1 : radius2);
     float cay = Math.abs(y) - height;
-    float mlt = Mth.clamp(
+    float mlt = Math.clamp(
         ((radius2 - qx) * k2x + (height - y) * k2y) / (k2x * k2x + k2y * k2y),
         0F,
         1F

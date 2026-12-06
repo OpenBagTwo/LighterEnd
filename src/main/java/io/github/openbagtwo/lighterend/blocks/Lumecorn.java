@@ -22,8 +22,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.SaplingBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.grower.TreeGrower;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
@@ -55,7 +55,7 @@ public class Lumecorn extends Block {
         settings
             .mapColor(MapColor.WARPED_WART_BLOCK)
             .instrument(NoteBlockInstrument.BASS)
-            .sound(SoundType.WOOD)
+            .sound(BlockSoundSets.WOOD)
             .strength(0.2F)
             .ignitedByLava()
             .lightLevel(bs -> bs.getValue(SHAPE).getLight())
@@ -127,7 +127,7 @@ public class Lumecorn extends Block {
           settings
               .mapColor(MapColor.WARPED_STEM)
               .instrument(NoteBlockInstrument.BASS)
-              .sound(SoundType.WOOD)
+              .sound(BlockSoundSets.WOOD)
               .strength(0.5F)
               .ignitedByLava()
               .lightLevel(bs -> 0)
@@ -201,7 +201,7 @@ public class Lumecorn extends Block {
               .mapColor(MapColor.WARPED_NYLIUM)
               .noCollision()
               .instabreak()
-              .sound(SoundType.CROP)
+              .sound(BlockSoundSets.CROP)
               .pushReaction(PushReaction.POPPED)
               .ignitedByLava()
               .randomTicks()
@@ -379,7 +379,6 @@ public class Lumecorn extends Block {
   }
 
   public static final TreeGrower LUMECORN_GENERATOR = new TreeGrower(
-      LighterEnd.MOD_ID + ":lumecorn",
       WeightedList.of(), // we're completely overriding lumecorn generation
       WeightedList.of(),
       WeightedList.of(),

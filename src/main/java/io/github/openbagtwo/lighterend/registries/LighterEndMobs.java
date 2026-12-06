@@ -89,7 +89,7 @@ public class LighterEndMobs {
       );
       spawnEgg = LighterEndItems.register(
           name + "_spawn_egg",
-          (properties) -> new SpawnEggItem(properties.spawnEgg(mob)),
+          (properties) -> new SpawnEggItem(properties.spawns(mob)),
           new Properties()
       );
     }

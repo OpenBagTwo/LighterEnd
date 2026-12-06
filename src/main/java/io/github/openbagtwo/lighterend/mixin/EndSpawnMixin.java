@@ -148,8 +148,6 @@ public abstract class EndSpawnMixin {
         unmodifiableLevelProperties,
         Level.END,
         dimensionOptions,
-        false,
-        biomeSeed,
         ImmutableList.of(),
         false
     );

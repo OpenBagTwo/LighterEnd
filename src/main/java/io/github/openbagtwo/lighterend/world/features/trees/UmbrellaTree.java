@@ -137,7 +137,7 @@ public class UmbrellaTree implements Feature {
           }
         }
         int color = Mth.floor(d / min.radius * 7);
-        color = Mth.clamp(color, 1, 7);
+        color = Math.clamp(color, 1, 7);
         return info.getState().setValue(UmbrellaMembrane.COLOR, color);
       }
       return info.getState();

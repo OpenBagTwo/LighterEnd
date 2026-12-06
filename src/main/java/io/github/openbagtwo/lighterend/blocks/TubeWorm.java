@@ -22,11 +22,10 @@ import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.LiquidBlockContainer;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.MapColor;
@@ -53,7 +52,7 @@ public class TubeWorm extends Block implements BonemealableBlock, LiquidBlockCon
             .noCollision()
             .noOcclusion()
             .instabreak()
-            .sound(SoundType.WET_GRASS)
+            .sound(BlockSoundSets.WET_GRASS)
             .pushReaction(PushReaction.POPPED)
     );
   }
@@ -172,7 +171,7 @@ public class TubeWorm extends Block implements BonemealableBlock, LiquidBlockCon
       BlockGetter world,
       BlockPos pos,
       BlockState state,
-      Fluid fluid) {
+      FluidState fluid) {
     return false;
   }
 
@@ -184,6 +183,6 @@ public class TubeWorm extends Block implements BonemealableBlock, LiquidBlockCon
 
   @Override
   public FluidState getFluidState(BlockState state) {
-    return Fluids.WATER.getSource(false);
+    return Fluids.WATER.getSource();
   }
 }

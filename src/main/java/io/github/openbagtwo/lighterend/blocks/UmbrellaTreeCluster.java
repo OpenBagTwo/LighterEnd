@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -26,14 +26,19 @@ public class UmbrellaTreeCluster extends Block {
   public static final BooleanProperty NATURAL = BooleanProperty.create("natural");
 
   public UmbrellaTreeCluster(Properties settings) {
-    super(settings.mapColor(MapColor.COLOR_PURPLE).strength(1.0F).sound(SoundType.WART_BLOCK)
-        .lightLevel((bs) -> 15)
+    super(
+        settings
+            .mapColor(MapColor.COLOR_PURPLE)
+            .strength(1.0F)
+            .sound(BlockSoundSets.WART_BLOCK)
+            .lightLevel((bs) -> 15)
     );
     registerDefaultState(stateDefinition.any().setValue(NATURAL, false));
   }
 
   @Override
-  protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> stateManager) {
+  protected void createBlockStateDefinition(
+      StateDefinition.Builder<Block, BlockState> stateManager) {
     stateManager.add(NATURAL);
   }
 
@@ -77,13 +82,19 @@ public class UmbrellaTreeCluster extends Block {
     public static final BooleanProperty NATURAL = UmbrellaTreeCluster.NATURAL;
 
     public EmptyCluster(Properties settings) {
-      super(settings.mapColor(MapColor.COLOR_PURPLE).strength(1.0F).sound(SoundType.WART_BLOCK)
-          .randomTicks());
+      super(
+          settings
+              .mapColor(MapColor.COLOR_PURPLE)
+              .strength(1.0F)
+              .sound(BlockSoundSets.WART_BLOCK)
+              .randomTicks()
+      );
       registerDefaultState(stateDefinition.any().setValue(NATURAL, false));
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> stateManager) {
+    protected void createBlockStateDefinition(
+        StateDefinition.Builder<Block, BlockState> stateManager) {
       stateManager.add(NATURAL);
     }
 

@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -45,7 +45,7 @@ public class Chandelier extends Block {
             .requiresCorrectToolForDrops()
             .pushReaction(PushReaction.POPPED)
             .strength(2.5F)
-            .sound(SoundType.CHAIN)
+            .sound(BlockSoundSets.CHAIN)
     );
     registerDefaultState(defaultBlockState().setValue(FACING, Direction.UP));
   }

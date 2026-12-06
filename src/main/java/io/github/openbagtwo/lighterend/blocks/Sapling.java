@@ -13,8 +13,8 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.SaplingBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.grower.TreeGrower;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.material.PushReaction;
@@ -40,7 +40,7 @@ public class Sapling extends SaplingBlock {
         settings
             .noCollision()
             .instabreak()
-            .sound(SoundType.CROP)
+            .sound(BlockSoundSets.CROP)
             .pushReaction(PushReaction.POPPED)
             .ignitedByLava()
             .randomTicks()
@@ -91,7 +91,6 @@ public class Sapling extends SaplingBlock {
 
   // this is a dummy to be provided to the superclass--we're overriding all of this
   private static final TreeGrower SAPLING_GENERATOR = new TreeGrower(
-      LighterEnd.MOD_ID + ":sapling",
       WeightedList.of(),
       WeightedList.of(),
       WeightedList.of(),

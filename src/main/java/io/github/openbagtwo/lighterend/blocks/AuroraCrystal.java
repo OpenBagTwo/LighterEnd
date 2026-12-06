@@ -3,8 +3,8 @@ package io.github.openbagtwo.lighterend.blocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TransparentBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -17,7 +17,7 @@ public class AuroraCrystal extends TransparentBlock {
     super(
         properties
             .instrument(NoteBlockInstrument.HAT)
-            .sound(SoundType.GLASS)
+            .sound(BlockSoundSets.GLASS)
             .noOcclusion()
             .isValidSpawn(Blocks::never)
             .isRedstoneConductor(Blocks::never)

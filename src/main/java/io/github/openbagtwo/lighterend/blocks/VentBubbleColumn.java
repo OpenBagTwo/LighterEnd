@@ -6,6 +6,7 @@ import io.github.openbagtwo.lighterend.utils.Flags;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.BubbleColumnUpParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -27,9 +28,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BucketPickup;
 import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.MapColor;
@@ -50,7 +49,6 @@ public class VentBubbleColumn extends Block implements BucketPickup, LiquidBlock
             .noLootTable()
             .pushReaction(PushReaction.POPPED)
             .liquid()
-            .sound(SoundType.EMPTY)
             .noOcclusion()
     );
   }
@@ -117,7 +115,9 @@ public class VentBubbleColumn extends Block implements BucketPickup, LiquidBlock
       double px = pos.getX() + random.nextDouble();
       double py = pos.getY() + random.nextDouble();
       double pz = pos.getZ() + random.nextDouble();
-      world.addAlwaysVisibleParticle(ParticleTypes.BUBBLE_COLUMN_UP, px, py, pz, 0, 0.04, 0);
+      world.addAlwaysVisibleParticle(
+          BubbleColumnUpParticleOptions.HALF_POP, px, py, pz, 0, 0.04, 0
+      );
     }
     if (random.nextInt(200) == 0) {
       world.playLocalSound(
@@ -197,7 +197,7 @@ public class VentBubbleColumn extends Block implements BucketPickup, LiquidBlock
       BlockGetter world,
       BlockPos pos,
       BlockState state,
-      Fluid fluid
+      FluidState fluid
   ) {
     return false;
   }
@@ -214,7 +214,7 @@ public class VentBubbleColumn extends Block implements BucketPickup, LiquidBlock
 
   @Override
   public FluidState getFluidState(BlockState state) {
-    return Fluids.WATER.getSource(false);
+    return Fluids.WATER.getSource();
   }
 
 

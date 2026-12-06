@@ -46,7 +46,9 @@ public class EndLake extends Structure {
 
     int x = chunkPos.getBlockX(Mth.nextInt(random, 4, 12));
     int z = chunkPos.getBlockZ(Mth.nextInt(random, 4, 12));
-    int y = chunkGenerator.getBaseHeight(x, z, Types.WORLD_SURFACE_WG, levelHeightAccessor, rState);
+    int y = chunkGenerator.getFirstOccupiedHeight(
+        x, z, Types.WORLD_SURFACE_WG, levelHeightAccessor, rState
+    );
 
     Holder<Biome> biome = getNoiseBiome(chunkGenerator, rState, x >> 2, y >> 2, z >> 2);
     if (y > 5) {

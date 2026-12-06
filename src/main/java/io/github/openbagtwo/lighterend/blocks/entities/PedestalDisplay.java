@@ -2,7 +2,7 @@ package io.github.openbagtwo.lighterend.blocks.entities;
 
 import io.github.openbagtwo.lighterend.registries.LighterEndBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -63,7 +63,7 @@ public class PedestalDisplay extends BlockEntity implements ItemOwner, ListBacke
   }
 
   @Override
-  public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
+  public CompoundTag getUpdateTag(final HolderGetter.Provider registryLookup) {
     return saveWithoutMetadata(registryLookup);
   }
 

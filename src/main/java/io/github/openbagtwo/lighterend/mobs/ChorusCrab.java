@@ -10,13 +10,10 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -113,14 +110,6 @@ public class ChorusCrab extends Animal {
   @Override
   protected void playStepSound(BlockPos pos, BlockState state) {
     this.playSound(LighterEndSounds.CRAB_STEP, 0.15F, 1.0F);
-  }
-
-  @Override
-  public boolean canBeAffected(MobEffectInstance effect) {
-    if (effect.is(MobEffects.POISON)) {
-      return !this.is(EntityTypeTags.IGNORES_POISON_AND_REGEN);
-    }
-    return super.canBeAffected(effect);
   }
 
   @Nullable

@@ -19,10 +19,9 @@ import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.SeagrassBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.VegetationBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.MapColor;
@@ -44,14 +43,15 @@ public class Charnia extends VegetationBlock implements BonemealableBlock, Liqui
             .noOcclusion()
             .instabreak()
             .offsetType(OffsetType.XZ)
-            .sound(SoundType.WET_GRASS)
+            .sound(BlockSoundSets.WET_GRASS)
             .pushReaction(PushReaction.POPPED)
     );
   }
 
   @Override
   protected VoxelShape getShape(
-      BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+      BlockState state, BlockGetter world, BlockPos pos, CollisionContext context
+  ) {
     return SHAPE;
   }
 
@@ -102,18 +102,24 @@ public class Charnia extends VegetationBlock implements BonemealableBlock, Liqui
 
   @Override
   protected FluidState getFluidState(BlockState state) {
-    return Fluids.WATER.getSource(false);
+    return Fluids.WATER.getSource();
   }
 
   @Override
-  public boolean canPlaceLiquid(@Nullable LivingEntity filler, BlockGetter world, BlockPos pos,
-      BlockState state, Fluid fluid) {
+  public boolean canPlaceLiquid(
+      @Nullable LivingEntity filler,
+      BlockGetter world,
+      BlockPos pos,
+      BlockState state,
+      FluidState fluid
+  ) {
     return false;
   }
 
   @Override
-  public boolean placeLiquid(LevelAccessor world, BlockPos pos, BlockState state,
-      FluidState fluidState) {
+  public boolean placeLiquid(
+      LevelAccessor world, BlockPos pos, BlockState state, FluidState fluidState
+  ) {
     return false;
   }
 
@@ -138,5 +144,4 @@ public class Charnia extends VegetationBlock implements BonemealableBlock, Liqui
   ) {
     popResource(world, pos, new ItemStack(this));
   }
-
 }
