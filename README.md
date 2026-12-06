@@ -3,7 +3,7 @@
 ![server + client mod](https://img.shields.io/badge/Server\/Client-both-purple)
 ![mod loader: fabric](https://img.shields.io/badge/Mod_Loader-fabric-a4cc37)
 [![build status](https://github.com/OpenBagTwo/LighterEnd/actions/workflows/build.yml/badge.svg)](https://github.com/OpenBagTwo/LighterEnd/actions/workflows/build.yml)
-![supported versions](https://img.shields.io/badge/Supported_Versions-1.21.5--26.3-blue)
+![supported versions](https://img.shields.io/badge/Supported_Versions-1.21.5--26.4-blue)
 [![Modrinth Downloads](https://img.shields.io/modrinth/dt/lighterend)](https://modrinth.com/mod/lighterend)
 
 ***A reimagined vision of a Better End***
@@ -182,5 +182,5 @@ Many thanks:
 You **may** use, modify and redistribute this mod, and you **may** include this mod within your
 modpack or run it on a server, so long as you abide by the terms of
 this license, which critically states that you **must** make the source code (including your
-modifications to the mod) available to anyone downloading the mod
-(including modified versions and including within a modpack)
+modifications to the mod) available to anyone downloading the mod (including modified versions and
+including within a modpack)
