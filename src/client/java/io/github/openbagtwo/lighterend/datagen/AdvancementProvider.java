@@ -252,8 +252,8 @@ public class AdvancementProvider extends FabricAdvancementProvider {
             title("all_the_biomes"),
             description("all_the_biomes"),
             AdvancementType.CHALLENGE,
-            false,
-            false,
+            true,
+            true,
             false
         ).requirements(Strategy.AND);
 
