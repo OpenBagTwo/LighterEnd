@@ -1,6 +1,7 @@
 package io.github.openbagtwo.lighterend.datagen;
 
 import io.github.openbagtwo.lighterend.LighterEnd;
+import io.github.openbagtwo.lighterend.blocks.Ice;
 import io.github.openbagtwo.lighterend.misc.Wood.WoodSet;
 import io.github.openbagtwo.lighterend.registries.LighterEndBlocks;
 import io.github.openbagtwo.lighterend.registries.LighterEndBlocks.Material;
@@ -447,15 +448,15 @@ public class RecipeProvider extends FabricRecipeProvider {
         }
 
         SimpleCookingRecipeBuilder.smelting(
-            Ingredient.of(LighterEndBlocks.FERROUS_ICE),
+            Ingredient.of(LighterEndBlocks.FERROUS_ICE.baseBlock),
             RecipeCategory.MISC,
             CookingBookCategory.MISC,
             Items.IRON_NUGGET,
             0.1F,
             200
         ).unlockedBy(
-            getHasName(LighterEndBlocks.FERROUS_ICE),
-            has(LighterEndBlocks.FERROUS_ICE)
+            getHasName(LighterEndBlocks.FERROUS_ICE.baseBlock),
+            has(LighterEndBlocks.FERROUS_ICE.baseBlock)
         ).save(
             output,
             ResourceKey.create(
@@ -465,15 +466,15 @@ public class RecipeProvider extends FabricRecipeProvider {
         );
 
         SimpleCookingRecipeBuilder.smelting(
-            Ingredient.of(LighterEndBlocks.EMERALD_ICE),
+            Ingredient.of(LighterEndBlocks.EMERALD_ICE.baseBlock),
             RecipeCategory.MISC,
             CookingBookCategory.MISC,
             Items.COPPER_NUGGET,
             0.1F,
             200
         ).unlockedBy(
-            getHasName(LighterEndBlocks.EMERALD_ICE),
-            has(LighterEndBlocks.EMERALD_ICE)
+            getHasName(LighterEndBlocks.EMERALD_ICE.baseBlock),
+            has(LighterEndBlocks.EMERALD_ICE.baseBlock)
         ).save(
             output,
             ResourceKey.create(
@@ -623,11 +624,12 @@ public class RecipeProvider extends FabricRecipeProvider {
 
         dyedItem(LighterEndEquipment.SILK_ELYTRA, "dyed_armor");
 
-
+        generateIceRecipes(LighterEndBlocks.AUROUS_ICE);
+        generateIceRecipes(LighterEndBlocks.EMERALD_ICE);
+        generateIceRecipes(LighterEndBlocks.FERROUS_ICE);
       }
 
       public void generateMaterialRecipes(Material material) {
-
         slab(
             RecipeCategory.BUILDING_BLOCKS, material.baseSlab, material.baseBlock
         );
@@ -735,6 +737,46 @@ public class RecipeProvider extends FabricRecipeProvider {
             .define('s', material.polishedSlab)
             .define('#', material.pillar)
             .unlockedBy(getHasName(material.pillar), has(material.pillar))
+            .save(output);
+      }
+
+      public void generateIceRecipes(Ice ice) {
+        shaped(RecipeCategory.BUILDING_BLOCKS, ice.chiseled, 1)
+            .pattern("s")
+            .pattern("s")
+            .define('s', ice.brickSlab)
+            .unlockedBy(
+                getHasName(ice.brickSlab),
+                has(ice.brickSlab)
+            ).save(output);
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ice.chiseled, ice.baseBlock);
+
+        polished(
+            RecipeCategory.BUILDING_BLOCKS, ice.bricks, ice.baseBlock
+        );
+        stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ice.bricks, ice.baseBlock);
+        slab(RecipeCategory.BUILDING_BLOCKS, ice.brickSlab, ice.bricks);
+        offerStairsRecipe(ice.brickStairs, ice.bricks);
+        wall(RecipeCategory.BUILDING_BLOCKS, ice.brickWall, ice.bricks);
+        for (ItemLike input : List.of(ice.bricks, ice.baseBlock)) {
+          stonecutterResultFromBase(
+              RecipeCategory.BUILDING_BLOCKS, ice.brickSlab, input, 2
+          );
+          stonecutterResultFromBase(
+              RecipeCategory.BUILDING_BLOCKS, ice.brickStairs, input
+          );
+          stonecutterResultFromBase(
+              RecipeCategory.BUILDING_BLOCKS, ice.brickWall, input
+          );
+        }
+
+        shaped(RecipeCategory.DECORATIONS, ice.pedestal)
+            .pattern("s")
+            .pattern("#")
+            .pattern("s")
+            .define('s', ice.brickSlab)
+            .define('#', ice.chiseled)
+            .unlockedBy(getHasName(ice.brickSlab), has(ice.brickSlab))
             .save(output);
       }
 

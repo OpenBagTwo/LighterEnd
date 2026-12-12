@@ -15,6 +15,7 @@ import io.github.openbagtwo.lighterend.blocks.Fur;
 import io.github.openbagtwo.lighterend.blocks.Furnaces;
 import io.github.openbagtwo.lighterend.blocks.GlowshroomCap;
 import io.github.openbagtwo.lighterend.blocks.HydrothermalVent;
+import io.github.openbagtwo.lighterend.blocks.Ice;
 import io.github.openbagtwo.lighterend.blocks.Lumecorn;
 import io.github.openbagtwo.lighterend.blocks.Murkweed;
 import io.github.openbagtwo.lighterend.blocks.Needlegrass;
@@ -99,9 +100,10 @@ public class LighterEndBlocks {
       settings -> new RotatedPillarBlock(DragonBone.applySettings(settings)));
   public static Block DRAGON_BONE_STAIRS = register("dragon_bone_stairs",
       settings -> new StairBlock(DRAGON_BONE_BLOCK.defaultBlockState(),
-          DragonBone.applySettings(settings)));
+          DragonBone.applySettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_OUTLINE)));
   public static Block DRAGON_BONE_SLAB = register("dragon_bone_slab",
-      settings -> new SlabBlock(DragonBone.applySettings(settings)));
+      settings -> new SlabBlock(
+          DragonBone.applySettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_BOUNDS)));
 
   public static Block END_MOSS = register("end_moss", EndMoss::new);
 
@@ -503,47 +505,11 @@ public class LighterEndBlocks {
       Items::registerBlock
   );
 
-  public static final Block EMERALD_ICE = register(
-      "emerald_ice",
-      settings -> new Block(
-          settings
-              .mapColor(MapColor.GRASS)
-              .instrument(NoteBlockInstrument.CHIME)
-              .friction(0.95F)
-              .strength(0.75F)
-              .sound(BlockSoundSets.GLASS)
-              .requiresCorrectToolForDrops()
-              .noOcclusion()
-      )
-  );
+  public static final Ice EMERALD_ICE = new Ice("emerald_ice", MapColor.GRASS);
 
-  public static final Block FERROUS_ICE = register(
-      "ferrous_ice",
-      settings -> new Block(
-          settings
-              .mapColor(MapColor.CRIMSON_STEM)
-              .instrument(NoteBlockInstrument.CHIME)
-              .friction(0.95F)
-              .strength(0.75F)
-              .sound(BlockSoundSets.GLASS)
-              .requiresCorrectToolForDrops()
-              .noOcclusion()
-      )
-  );
+  public static final Ice FERROUS_ICE = new Ice("ferrous_ice", MapColor.CRIMSON_STEM);
 
-  public static final Block AUROUS_ICE = register(
-      "aurous_ice",
-      settings -> new Block(
-          settings
-              .mapColor(MapColor.SAND)
-              .instrument(NoteBlockInstrument.CHIME)
-              .friction(0.95F)
-              .strength(0.75F)
-              .sound(BlockSoundSets.GLASS)
-              .requiresCorrectToolForDrops()
-              .noOcclusion()
-      )
-  );
+  public static final Ice AUROUS_ICE = new Ice("aurous_ice", MapColor.SAND);
 
   public static final Block END_STONE_REDSTONE_ORE = register(
       "end_stone_redstone_ore",
@@ -787,47 +753,91 @@ public class LighterEndBlocks {
 
       baseBlock = register(baseName, settings -> new Block(applySettings(settings)));
       baseStairs = register(baseName + "_stairs",
-          settings -> new StairBlock(baseBlock.defaultBlockState(), applySettings(settings)));
-      baseSlab = register(baseName + "_slab", settings -> new SlabBlock(applySettings(settings)));
-      baseWall = register(baseName + "_wall", settings -> new WallBlock(applySettings(settings)));
+          settings -> new StairBlock(
+              baseBlock.defaultBlockState(),
+              applySettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_OUTLINE))
+      );
+      baseSlab = register(baseName + "_slab", settings -> new SlabBlock(
+          applySettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_BOUNDS)));
+      baseWall = register(
+          baseName + "_wall",
+          settings -> new WallBlock(applySettings(settings).forceSolidOn())
+      );
 
       bricks = register(baseName + "_bricks", settings -> new Block(applySettings(settings)));
-      brickStairs = register(baseName + "_brick_stairs",
-          settings -> new StairBlock(bricks.defaultBlockState(), applySettings(settings)));
-      brickSlab = register(baseName + "_brick_slab",
-          settings -> new SlabBlock(applySettings(settings)));
+      brickStairs = register(
+          baseName + "_brick_stairs",
+          settings -> new StairBlock(
+              bricks.defaultBlockState(),
+              applySettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_OUTLINE))
+      );
+      brickSlab = register(
+          baseName + "_brick_slab",
+          settings -> new SlabBlock(
+              applySettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_BOUNDS)
+          )
+      );
       brickWall = register(baseName + "_brick_wall",
           settings -> new WallBlock(applySettings(settings)));
 
       polished = register(baseName + "_polished", settings -> new Block(applySettings(settings)));
       polishedStairs = register(baseName + "_polished_stairs",
-          settings -> new StairBlock(polished.defaultBlockState(), applySettings(settings)));
-      polishedSlab = register(baseName + "_polished_slab",
-          settings -> new SlabBlock(applySettings(settings)));
-      polishedWall = register(baseName + "_polished_wall",
-          settings -> new WallBlock(applySettings(settings)));
+          settings -> new StairBlock(
+              polished.defaultBlockState(),
+              applySettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_OUTLINE)
+          )
+      );
+      polishedSlab = register(
+          baseName + "_polished_slab",
+          settings -> new SlabBlock(
+              applySettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_BOUNDS)
+          )
+      );
+      polishedWall = register(
+          baseName + "_polished_wall",
+          settings -> new WallBlock(applySettings(settings).forceSolidOn())
+      );
 
       tiles = register(baseName + "_tiles", settings -> new Block(applySettings(settings)));
-      tileStairs = register(baseName + "_tile_stairs",
-          settings -> new StairBlock(tiles.defaultBlockState(), applySettings(settings)));
-      tileSlab = register(baseName + "_tile_slab",
-          settings -> new SlabBlock(applySettings(settings)));
-      tileWall = register(baseName + "_tile_wall",
-          settings -> new WallBlock(applySettings(settings)));
+      tileStairs = register(
+          baseName + "_tile_stairs",
+          settings -> new StairBlock(
+              tiles.defaultBlockState(),
+              applySettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_OUTLINE)
+          )
+      );
+      tileSlab = register(
+          baseName + "_tile_slab",
+          settings -> new SlabBlock(
+              applySettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_BOUNDS)
+          )
+      );
+      tileWall = register(
+          baseName + "_tile_wall",
+          settings -> new WallBlock(applySettings(settings).forceSolidOn())
+      );
 
       pillar = register(baseName + "_pillar",
           settings -> new RotatedPillarBlock(applySettings(settings)));
       button = register(baseName + "_button",
-          settings -> new ButtonBlock(BlockSetType.POLISHED_BLACKSTONE, 30,
-              settings.noCollision().strength(0.5F).pushReaction(PushReaction.POPPED)));
-      pressurePlate = register(baseName + "_pressure_plate",
-          settings -> new PressurePlateBlock(BlockSetType.POLISHED_BLACKSTONE,
+          settings -> new ButtonBlock(
+              BlockSetType.POLISHED_BLACKSTONE,
+              30,
+              settings.noCollision().strength(0.5F).pushReaction(PushReaction.POPPED)
+          )
+      );
+      pressurePlate = register(
+          baseName + "_pressure_plate",
+          settings -> new PressurePlateBlock(
+              BlockSetType.POLISHED_BLACKSTONE,
               settings.mapColor(mapColor)
                   .forceSolidOn()
                   .instrument(NoteBlockInstrument.BASEDRUM)
                   .noCollision()
                   .strength(0.5F)
-                  .pushReaction(PushReaction.POPPED)));
+                  .pushReaction(PushReaction.POPPED)
+          )
+      );
       pedestal = register(baseName + "_pedestal",
           settings -> new Pedestal(applySettings(settings))
       );
@@ -838,7 +848,9 @@ public class LighterEndBlocks {
     }
 
     public Properties applySettings(Properties settings) {
-      return settings.instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
+      return settings
+          .instrument(NoteBlockInstrument.BASEDRUM)
+          .requiresCorrectToolForDrops()
           .strength(3.0F, 9.0F)
           .mapColor(this.mapColor);
     }

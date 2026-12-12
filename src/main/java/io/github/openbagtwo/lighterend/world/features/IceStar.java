@@ -92,18 +92,18 @@ public class IceStar implements Feature {
 
     switch (this.variant % 3) {
       case 2:
-        ice = LighterEndBlocks.AUROUS_ICE.defaultBlockState();
+        ice = LighterEndBlocks.AUROUS_ICE.baseBlock.defaultBlockState();
         dense = Blocks.RAW_GOLD_BLOCK.defaultBlockState();
         ancient = Blocks.RAW_GOLD_BLOCK.defaultBlockState();
         break;
       case 1:
-        ice = LighterEndBlocks.FERROUS_ICE.defaultBlockState();
-        dense = LighterEndBlocks.FERROUS_ICE.defaultBlockState();
+        ice = LighterEndBlocks.FERROUS_ICE.baseBlock.defaultBlockState();
+        dense = LighterEndBlocks.FERROUS_ICE.baseBlock.defaultBlockState();
         ancient = Blocks.RAW_IRON_BLOCK.defaultBlockState();
         break;
       case 0:
       default:
-        ice = LighterEndBlocks.EMERALD_ICE.defaultBlockState();
+        ice = LighterEndBlocks.EMERALD_ICE.baseBlock.defaultBlockState();
         dense = Blocks.RAW_COPPER_BLOCK.defaultBlockState();
         ancient = Blocks.RAW_COPPER_BLOCK.defaultBlockState();
     }

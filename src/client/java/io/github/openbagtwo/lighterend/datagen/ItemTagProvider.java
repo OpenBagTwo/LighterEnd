@@ -131,9 +131,15 @@ public class ItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
         LighterEndItems.idLookup.get(LighterEndBlocks.END_MOSS.asItem())
     );
     builder(ItemTags.SULFUR_CUBE_ARCHETYPE_FAST_SLIDING).add(
-        LighterEndItems.idLookup.get(LighterEndBlocks.AUROUS_ICE.asItem()),
-        LighterEndItems.idLookup.get(LighterEndBlocks.EMERALD_ICE.asItem()),
-        LighterEndItems.idLookup.get(LighterEndBlocks.FERROUS_ICE.asItem())
+        LighterEndItems.idLookup.get(LighterEndBlocks.AUROUS_ICE.baseBlock.asItem()),
+        LighterEndItems.idLookup.get(LighterEndBlocks.EMERALD_ICE.baseBlock.asItem()),
+        LighterEndItems.idLookup.get(LighterEndBlocks.FERROUS_ICE.baseBlock.asItem()),
+        LighterEndItems.idLookup.get(LighterEndBlocks.AUROUS_ICE.bricks.asItem()),
+        LighterEndItems.idLookup.get(LighterEndBlocks.EMERALD_ICE.bricks.asItem()),
+        LighterEndItems.idLookup.get(LighterEndBlocks.FERROUS_ICE.bricks.asItem()),
+        LighterEndItems.idLookup.get(LighterEndBlocks.AUROUS_ICE.chiseled.asItem()),
+        LighterEndItems.idLookup.get(LighterEndBlocks.EMERALD_ICE.chiseled.asItem()),
+        LighterEndItems.idLookup.get(LighterEndBlocks.FERROUS_ICE.chiseled.asItem())
     );
 //    builder(ItemTags.SULFUR_CUBE_ARCHETYPE_HIGH_RESISTANCE).add(
 //

@@ -1,0 +1,9 @@
+{
+  "parent": "lighterend:block/pedestal",
+  "textures": {
+    "base": "lighterend:block/ferrous_ice_bricks",
+    "bottom": "lighterend:block/ferrous_ice_bricks",
+    "pillar": "lighterend:block/chiseled_ferrous_ice",
+    "top": "lighterend:block/ferrous_ice_bricks"
+  }
+}

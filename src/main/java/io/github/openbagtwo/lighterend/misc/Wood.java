@@ -173,7 +173,10 @@ public class Wood {
       );
       slab = LighterEndBlocks.registerSpecialBlockItem(
           baseName + "_slab",
-          settings -> new SlabBlock(applyPlankSettings(settings)),
+          settings -> new SlabBlock(
+              applyPlankSettings(settings)
+                  .isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_BOUNDS)
+          ),
           (block, id) -> new BlockItem(
               block,
               new Item.Properties()
@@ -186,7 +189,8 @@ public class Wood {
       stairs = LighterEndBlocks.registerSpecialBlockItem(
           baseName + "_stairs",
           settings -> new StairBlock(
-              planks.defaultBlockState(), applyPlankSettings(settings)
+              planks.defaultBlockState(),
+              applyPlankSettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_OUTLINE)
           ),
           (block, id) -> new BlockItem(
               block,

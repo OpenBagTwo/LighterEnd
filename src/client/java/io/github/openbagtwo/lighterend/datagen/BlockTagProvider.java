@@ -1,10 +1,12 @@
 package io.github.openbagtwo.lighterend.datagen;
 
+import io.github.openbagtwo.lighterend.blocks.Ice;
 import io.github.openbagtwo.lighterend.misc.Wood.WoodSet;
 import io.github.openbagtwo.lighterend.registries.LighterEndBlocks;
 import io.github.openbagtwo.lighterend.registries.LighterEndBlocks.Material;
 import io.github.openbagtwo.lighterend.registries.LighterEndTags;
 import java.util.Arrays;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
@@ -94,6 +96,22 @@ public class BlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
       builder(BlockTags.WOODEN_SHELVES).add(wood.shelf.properties().blockIdOrThrow());
     }
 
+    for (Ice ice : List.of(
+        LighterEndBlocks.AUROUS_ICE,
+        LighterEndBlocks.EMERALD_ICE,
+        LighterEndBlocks.FERROUS_ICE)
+    ) {
+      for (Block block : ice.blocks) {
+        builder(BlockTags.MINEABLE_WITH_PICKAXE).add(block.properties().blockIdOrThrow());
+      }
+      for (Block block : List.of(ice.baseBlock, ice.bricks, ice.chiseled)) {
+        builder(BlockTags.ICE).add(block.properties().blockIdOrThrow());
+        builder(BlockTags.BLOCKS_MOTION).add(block.properties().blockIdOrThrow());
+      }
+      builder(BlockTags.SLABS).add(ice.brickSlab.properties().blockIdOrThrow());
+      builder(BlockTags.WALLS).add(ice.brickWall.properties().blockIdOrThrow());
+    }
+
     builder(BlockTags.STAIRS).add(
         LighterEndBlocks.DRAGON_BONE_STAIRS.properties().blockIdOrThrow()
     );
@@ -113,9 +131,6 @@ public class BlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
             LighterEndBlocks.END_SMOKER.properties().blockIdOrThrow(),
             LighterEndBlocks.GOLD_CHANDELIER.properties().blockIdOrThrow(),
             LighterEndBlocks.IRON_CHANDELIER.properties().blockIdOrThrow(),
-            LighterEndBlocks.EMERALD_ICE.properties().blockIdOrThrow(),
-            LighterEndBlocks.FERROUS_ICE.properties().blockIdOrThrow(),
-            LighterEndBlocks.AUROUS_ICE.properties().blockIdOrThrow(),
             LighterEndBlocks.END_STONE_QUARTZ_ORE.properties().blockIdOrThrow(),
             LighterEndBlocks.END_STONE_REDSTONE_ORE.properties().blockIdOrThrow(),
             LighterEndBlocks.UMBRALITH_QUARTZ_ORE.properties().blockIdOrThrow(),
@@ -210,12 +225,6 @@ public class BlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
         LighterEndBlocks.OBELISK.properties().blockIdOrThrow()
     );
 
-    builder(BlockTags.ICE).add(
-        LighterEndBlocks.EMERALD_ICE.properties().blockIdOrThrow(),
-        LighterEndBlocks.FERROUS_ICE.properties().blockIdOrThrow(),
-        LighterEndBlocks.AUROUS_ICE.properties().blockIdOrThrow()
-    );
-
     builder(BlockTags.INFINIBURN_OVERWORLD).add(
         LighterEndBlocks.BRIMSTONE.properties().blockIdOrThrow()
     );
@@ -238,9 +247,6 @@ public class BlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
             LighterEndBlocks.GOLD_CHANDELIER.properties().blockIdOrThrow(),
             LighterEndBlocks.IRON_CHANDELIER.properties().blockIdOrThrow(),
             // copper is handled above with the pickaxe-mineable tag
-            LighterEndBlocks.EMERALD_ICE.properties().blockIdOrThrow(),
-            LighterEndBlocks.FERROUS_ICE.properties().blockIdOrThrow(),
-            LighterEndBlocks.AUROUS_ICE.properties().blockIdOrThrow(),
             LighterEndBlocks.DRAGON_BONE_BLOCK.properties().blockIdOrThrow(),
             LighterEndBlocks.LUMECORN.properties().blockIdOrThrow(),
             LighterEndBlocks.AGAVE.properties().blockIdOrThrow(),

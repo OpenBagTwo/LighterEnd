@@ -1,0 +1,9 @@
+{
+  "parent": "lighterend:block/pedestal",
+  "textures": {
+    "base": "lighterend:block/aurous_ice_bricks",
+    "bottom": "lighterend:block/aurous_ice_bricks",
+    "pillar": "lighterend:block/chiseled_aurous_ice",
+    "top": "lighterend:block/aurous_ice_bricks"
+  }
+}

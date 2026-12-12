@@ -1,5 +1,6 @@
 package io.github.openbagtwo.lighterend.datagen;
 
+import io.github.openbagtwo.lighterend.blocks.Ice;
 import io.github.openbagtwo.lighterend.misc.Wood.WoodSet;
 import io.github.openbagtwo.lighterend.registries.LighterEndBlocks;
 import io.github.openbagtwo.lighterend.registries.LighterEndBlocks.Material;
@@ -99,18 +100,9 @@ public class ModelProvider extends FabricModelProvider {
         PlantType.NOT_TINTED
     );
 
-    blockModelGenerator.createTrivialBlock(
-        LighterEndBlocks.EMERALD_ICE,
-        TexturedModel.CUBE.updateTexture(TextureMapping::forceAllTranslucent)
-    );
-    blockModelGenerator.createTrivialBlock(
-        LighterEndBlocks.FERROUS_ICE,
-        TexturedModel.CUBE.updateTexture(TextureMapping::forceAllTranslucent)
-    );
-    blockModelGenerator.createTrivialBlock(
-        LighterEndBlocks.AUROUS_ICE,
-        TexturedModel.CUBE.updateTexture(TextureMapping::forceAllTranslucent)
-    );
+    generateIceModels(blockModelGenerator, LighterEndBlocks.AUROUS_ICE);
+    generateIceModels(blockModelGenerator, LighterEndBlocks.EMERALD_ICE);
+    generateIceModels(blockModelGenerator, LighterEndBlocks.FERROUS_ICE);
 
     generateMaterialModels(blockModelGenerator, LighterEndBlocks.BORNITE);
 
@@ -123,29 +115,35 @@ public class ModelProvider extends FabricModelProvider {
     blockModelGenerator.createTrivialBlock(LighterEndBlocks.DRAGON_LEAVES, TexturedModel.LEAVES);
   }
 
-  public static void generateMaterialModels(BlockModelGenerators blockModelGenerator,
+  public static void generateMaterialModels(
+      BlockModelGenerators blockModelGenerator,
       Material material) {
-    blockModelGenerator.family(
-            material.baseBlock).stairs(material.baseStairs).slab(material.baseSlab)
+    blockModelGenerator.family(material.baseBlock)
+        .stairs(material.baseStairs)
+        .slab(material.baseSlab)
         .wall(material.baseWall);
 
     blockModelGenerator.family(material.bricks)
-        .stairs(material.brickStairs).slab(material.brickSlab).wall(material.brickWall);
+        .stairs(material.brickStairs)
+        .slab(material.brickSlab)
+        .wall(material.brickWall);
 
     blockModelGenerator.family(material.polished)
-        .stairs(material.polishedStairs).slab(material.polishedSlab).wall(material.polishedWall)
-        .button(material.button).pressurePlate(material.pressurePlate);
+        .stairs(material.polishedStairs)
+        .slab(material.polishedSlab)
+        .wall(material.polishedWall)
+        .button(material.button)
+        .pressurePlate(material.pressurePlate);
 
-    blockModelGenerator.family(material.tiles).stairs(material.tileStairs)
-        .slab(material.tileSlab).wall(material.tileWall);
+    blockModelGenerator.family(material.tiles)
+        .stairs(material.tileStairs)
+        .slab(material.tileSlab)
+        .wall(material.tileWall);
 
     blockModelGenerator.createAxisAlignedPillarBlock(material.pillar, TexturedModel.COLUMN);
   }
 
-  public static void generateWoodModels(
-      BlockModelGenerators blockModelGenerator,
-      WoodSet wood
-  ) {
+  public static void generateWoodModels(BlockModelGenerators blockModelGenerator, WoodSet wood) {
     blockModelGenerator.woodProvider(wood.log).log(wood.log).wood(wood.wood);
     blockModelGenerator.woodProvider(wood.strippedLog).log(wood.strippedLog)
         .wood(wood.strippedWood);
@@ -156,6 +154,24 @@ public class ModelProvider extends FabricModelProvider {
     blockModelGenerator.createDoor(wood.door);
     blockModelGenerator.createTrapdoor(wood.trapdoor);
     blockModelGenerator.createShelf(wood.shelf, wood.strippedLog);
+  }
+
+  public static void generateIceModels(BlockModelGenerators blockModelGenerator, Ice ice) {
+    blockModelGenerator.createTrivialBlock(
+        ice.baseBlock,
+        TexturedModel.CUBE.updateTexture(TextureMapping::forceAllTranslucent)
+    );
+
+    blockModelGenerator.family(ice.bricks)
+        .stairs(ice.brickStairs)
+        .slab(ice.brickSlab)
+        .wall(ice.brickWall);
+
+    blockModelGenerator.createTrivialBlock(
+        ice.chiseled,
+        TexturedModel.CUBE.updateTexture(TextureMapping::forceAllTranslucent)
+    );
+
   }
 
   @Override
