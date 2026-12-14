@@ -95,4 +95,14 @@ in `config/biomesoplenty/biome_toggles.json`
 
 _last tested: [21.10.0.2 for Fabric 1.21.10](https://modrinth.com/mod/biomes-o-plenty/version/EThFDdyw)_
 
+### Friends & Foes
+
+❌ **Incompatible**
+
+[Friends and Foes](https://modrinth.com/mod/friends-and-foes) heavily modifies the vanilla spawning system
+that causes cubozoas to [spawn uncontrollably](https://github.com/OpenBagTwo/LighterEnd/issues/128) in
+biomes such as sulphur springs, eventually crashing the game.
+
+_last tested: [5.0.7 for Fabric 26.3](https://modrinth.com/mod/friends-and-foes/version/fabric-5.0.7+mc26.3)_
+
 --- [Edit this page on GitHub](https://github.com/OpenBagTwo/LighterEnd/edit/wiki/content/mods.md)
