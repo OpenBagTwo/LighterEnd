@@ -36,7 +36,7 @@ public class Megalake {
             MobCategory.AMBIENT,  //dirty hack for issues with the creature group
             1,
             new UniformInt(1, 4)
-        ).addMobSpawnCost(LighterEndMobs.CUBOZOA.mob, 0.7, 0.15).build();
+        ).addMobSpawnCost(LighterEndMobs.CHORUS_CRAB.mob, 0.7, 0.15).build();
 
     var genSettingsBuilder = new BiomeGenerationSettings.Builder(features, carvers)
         .addFeature(Decoration.SURFACE_STRUCTURES, EndPlacements.END_GATEWAY_RETURN)
