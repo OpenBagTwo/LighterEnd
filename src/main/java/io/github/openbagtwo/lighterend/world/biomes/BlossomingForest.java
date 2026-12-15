@@ -36,7 +36,7 @@ public class BlossomingForest {
             MobCategory.AMBIENT, //dirty hack for issues with the creature group
             1,
             new UniformInt(1, 2)
-        )
+        ).addMobSpawnCost(LighterEndMobs.CUBOZOA.mob, 0.7, 0.15)
         .build();
 
     var genSettingsBuilder = new BiomeGenerationSettings.Builder(features, carvers)

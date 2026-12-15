@@ -170,7 +170,7 @@ public class LighterEndMobs {
       LevelAccessor world, EntitySpawnReason reason, BlockPos pos, RandomSource random
   ) {
     //TODO: check for nearby water
-    return random.nextInt(16) == 0;
+    return true;
   }
 
   public static boolean canPassiveSpawn(

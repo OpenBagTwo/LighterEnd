@@ -35,31 +35,18 @@ public class SulphurSprings {
 
     MobSpawnSettings spawns = new MobSpawnSettings.Builder()
         .addSpawn(
-            LighterEndMobs.END_FISH.mob,
-            MobCategory.WATER_AMBIENT,
-            1,
-            new UniformInt(3, 8)
+            LighterEndMobs.END_FISH.mob, MobCategory.WATER_AMBIENT, 1, new UniformInt(3, 8)
         ).addSpawn(
-            LighterEndMobs.CUBOZOA.mob,
-            MobCategory.WATER_AMBIENT,
-            1,
-            new UniformInt(3, 8)
+            LighterEndMobs.CUBOZOA.mob, MobCategory.WATER_AMBIENT, 1, new UniformInt(3, 8)
         ).addSpawn(
-            EntityTypes.ENDERMAN,
-            MobCategory.MONSTER,
-            20,
-            new UniformInt(1, 4)
+            EntityTypes.ENDERMAN, MobCategory.MONSTER, 20, new UniformInt(1, 4)
         ).addSpawn(
-            EntityTypes.ENDERMITE,
-            MobCategory.MONSTER,
-            1,
-            new ConstantInt(1)
+            EntityTypes.ENDERMITE, MobCategory.MONSTER, 1, new ConstantInt(1)
         ).addSpawn(
-            EntityTypes.SULFUR_CUBE,
-            MobCategory.MONSTER,
-            50,
-            new UniformInt(2, 4)
-        ).build();
+            EntityTypes.SULFUR_CUBE, MobCategory.MONSTER, 20, new UniformInt(2, 4)
+        ).addMobSpawnCost(
+            LighterEndMobs.CUBOZOA.mob, 0.7, 0.15
+        ).addMobSpawnCost(LighterEndMobs.CUBOZOA.mob, 0.7, 0.15).build();
 
     var genSettingsBuilder = new BiomeGenerationSettings.Builder(features, carvers)
         .addFeature(Decoration.RAW_GENERATION, LighterEndPlacedFeatures.GEYSER)
