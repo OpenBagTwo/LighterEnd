@@ -89,7 +89,7 @@ public class LighterEndMobs {
       );
       spawnEgg = LighterEndItems.register(
           name + "_spawn_egg",
-          (properties) -> new SpawnEggItem(properties.spawns(mob)),
+          (properties) -> new SpawnEggItem(properties.spawnEgg(mob)),
           new Properties()
       );
     }
@@ -170,7 +170,7 @@ public class LighterEndMobs {
       LevelAccessor world, EntitySpawnReason reason, BlockPos pos, RandomSource random
   ) {
     //TODO: check for nearby water
-    return true;
+    return random.nextInt(16) == 0;
   }
 
   public static boolean canPassiveSpawn(

@@ -29,10 +29,9 @@ import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
-import net.minecraft.world.level.block.sounds.BlockSoundSet;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -69,29 +68,14 @@ public class Wood {
     // public final Block stool;
     public final List<Block> blocks;
     private final MapColor woodColor;
-    private final ResourceKey<BlockSoundSet> logSounds;
+    private final SoundType logSounds;
 
     public WoodSet(String name, MapColor barkColor, MapColor woodColor) {
-      this(name,
-          barkColor,
-          woodColor,
-          LighterEndSounds.key(name + "_log"),
-          LighterEndSounds.key(name + "_hanging_sign")
-      );
-    }
-
-    public WoodSet(
-        String name,
-        MapColor barkColor,
-        MapColor woodColor,
-        ResourceKey<BlockSoundSet> logSounds,
-        ResourceKey<BlockSoundSet> hangingSignSounds
-    ) {
       this.baseName = name;
       this.woodColor = woodColor;
 
-      this.woodType = createWoodType(baseName, logSounds, hangingSignSounds);
-      this.logSounds = logSounds;
+      this.woodType = createWoodType(baseName);
+      this.logSounds = createWoodSoundGroup(baseName + "_log");
 
       log = LighterEndBlocks.registerSpecialBlockItem(
           baseName + "_log",
@@ -173,10 +157,7 @@ public class Wood {
       );
       slab = LighterEndBlocks.registerSpecialBlockItem(
           baseName + "_slab",
-          settings -> new SlabBlock(
-              applyPlankSettings(settings)
-                  .isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_BOUNDS)
-          ),
+          settings -> new SlabBlock(applyPlankSettings(settings)),
           (block, id) -> new BlockItem(
               block,
               new Item.Properties()
@@ -189,8 +170,7 @@ public class Wood {
       stairs = LighterEndBlocks.registerSpecialBlockItem(
           baseName + "_stairs",
           settings -> new StairBlock(
-              planks.defaultBlockState(),
-              applyPlankSettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_OUTLINE)
+              planks.defaultBlockState(), applyPlankSettings(settings)
           ),
           (block, id) -> new BlockItem(
               block,
@@ -250,7 +230,7 @@ public class Wood {
                   .instrument(NoteBlockInstrument.BASS)
                   .strength(2.0F, 3.0F)
                   .ignitedByLava()
-                  .sound(woodType.blockSoundSet())
+                  .sound(woodType.soundType())
           ),
           (block, id) -> new BlockItem(
               block,
@@ -323,7 +303,7 @@ public class Wood {
           settings -> new LadderBlock(
               settings
                   .strength(0.4F)
-                  .sound(BlockSoundSets.LADDER)
+                  .sound(SoundType.LADDER)
                   .noOcclusion()
                   .pushReaction(PushReaction.POPPED)
           ),
@@ -408,7 +388,7 @@ public class Wood {
           settings -> new Shelf(
               settings.mapColor(planks.defaultMapColor())
                   .instrument(NoteBlockInstrument.BASS)
-                  .sound(BlockSoundSets.SHELF)
+                  .sound(SoundType.SHELF)
                   .ignitedByLava()
                   .strength(2.0F, 3.0F)
           ),
@@ -463,34 +443,30 @@ public class Wood {
       return settings
           .mapColor(this.woodColor)
           .instrument(NoteBlockInstrument.BASS)
-          .sound(this.woodType.blockSoundSet())
+          .sound(this.woodType.soundType())
           .strength(2.0F, 3.0F)
           .ignitedByLava();
     }
   }
 
-  public static WoodType createWoodType(
-      String name,
-      ResourceKey<BlockSoundSet> logSounds,
-      ResourceKey<BlockSoundSet> hangingSignSounds
-  ) {
+  public static WoodType createWoodType(String name) {
+    SoundType soundGroup = createWoodSoundGroup(name);
+
     return (new WoodTypeBuilder())
-        .blockSoundSet(logSounds)
-        .hangingSignBlockSoundSet(hangingSignSounds)
+        .soundType(soundGroup)
+        .hangingSignSoundType(createWoodSoundGroup(name + "_hanging_sign"))
         .fenceGateCloseSound(LighterEndSounds.register("block." + name + "_fence_gate.close"))
         .fenceGateOpenSound(LighterEndSounds.register("block." + name + "_fence_gate.open"))
-        .build(LighterEnd.of(name), createWoodSetType(name, logSounds));
+        .register(LighterEnd.of(name), createWoodSetType(name, soundGroup));
   }
 
-  private static BlockSetType createWoodSetType(
-      String name, ResourceKey<BlockSoundSet> soundGroup
-  ) {
+  private static BlockSetType createWoodSetType(String name, SoundType soundGroup) {
     return (new BlockSetTypeBuilder())
         .openableByHand(true)
         .openableByWindCharge(true)
         .buttonActivatedByArrows(true)
         .pressurePlateActivationRule(BlockSetType.PressurePlateSensitivity.EVERYTHING)
-        .blockSoundSet(soundGroup)
+        .soundType(soundGroup)
         .doorCloseSound(LighterEndSounds.register("block." + name + "_door.close"))
         .doorOpenSound(LighterEndSounds.register("block." + name + "_door.open"))
         .trapdoorCloseSound(LighterEndSounds.register("block." + name + "_trapdoor.close"))
@@ -499,9 +475,20 @@ public class Wood {
             LighterEndSounds.register("block." + name + "_pressure_plate.click_off")
         ).pressurePlateClickOnSound(
             LighterEndSounds.register("block." + name + "_pressure_plate.click_on")
-        ).build();
+        ).register(LighterEnd.of(name));
 
   }
 
+  private static SoundType createWoodSoundGroup(String name) {
+    return new SoundType(
+        1.0F,
+        1.0F,
+        LighterEndSounds.register("block." + name + ".break"),
+        LighterEndSounds.register("block." + name + ".step"),
+        LighterEndSounds.register("block." + name + ".place"),
+        LighterEndSounds.register("block." + name + ".hit"),
+        LighterEndSounds.register("block." + name + ".fall")
+    );
+  }
 
 }
