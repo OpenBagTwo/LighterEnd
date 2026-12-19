@@ -87,14 +87,12 @@ public class LighterEndSounds {
 
   public static SoundEvent register(String name) {
     Identifier id = LighterEnd.of(name);
-    return Registry.register(BuiltInRegistries.SOUND_EVENT, id,
-        SoundEvent.createVariableRangeEvent(id));
+    return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
   }
 
   public static Holder.Reference<SoundEvent> registerReference(String name) {
     Identifier id = LighterEnd.of(name);
-    return Registry.registerForHolder(BuiltInRegistries.SOUND_EVENT, id,
-        SoundEvent.createVariableRangeEvent(id));
+    return Registry.registerForHolder(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
   }
 
   public static void initialize() {
