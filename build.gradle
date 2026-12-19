@@ -38,8 +38,6 @@ loom {
         }
     }
 
-    accessWidenerPath = file("src/main/resources/lighterend.classtweaker")
-
 }
 
 fabricApi {
