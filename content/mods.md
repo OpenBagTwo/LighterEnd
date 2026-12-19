@@ -95,4 +95,13 @@ in `config/biomesoplenty/biome_toggles.json`
 
 _last tested: [21.10.0.2 for Fabric 1.21.10](https://modrinth.com/mod/biomes-o-plenty/version/EThFDdyw)_
 
+### Better Block Entities
+
+✅ **Fully Compatible**
+
+as far back as Minecraft 1.21.11 (v1.3.4 of BBE). Versions older than that appear not to be
+compatible.
+
+_last tested [1.5.0 for Fabric 26.4.1 and Sodium 0.9.4](https://modrinth.com/mod/better-block-entities/version/kZuZKaoY)_
+
 --- [Edit this page on GitHub](https://github.com/OpenBagTwo/LighterEnd/edit/wiki/content/mods.md)
