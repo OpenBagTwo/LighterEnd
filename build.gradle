@@ -50,7 +50,7 @@ fabricApi {
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    mappings loom.officialMojangMappings()
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
@@ -58,8 +58,6 @@ dependencies {
     modCompileOnly("com.terraformersmc:modmenu:${project.modmenu_version}")
     modRuntimeOnly("com.terraformersmc:modmenu:${project.modmenu_version}")
     modRuntimeOnly("maven.modrinth:jade:${project.jade_version}")
-    modRuntimeOnly("maven.modrinth:sodium:${project.sodium_version}")
-    modRuntimeOnly("maven.modrinth:better-block-entities:${project.bbe_version}")
     modCompileOnly("com.github.glitchfiend:TerraBlender-fabric:${project.terrablender_version}")
     // Only comment in the line below when you're explicitly testing TerraBlender compat
 //    modRuntimeOnly("com.github.glitchfiend:TerraBlender-fabric:${project.terrablender_version}")
