@@ -52,7 +52,8 @@ public class SulphurSprings {
             MobCategory.MONSTER,
             1,
             new SpawnerData(EntityType.ENDERMITE, 1, 1)
-        ).addMobCharge(LighterEndMobs.CUBOZOA.mob, 0.7, 0.15).build();
+        ).addMobCharge(LighterEndMobs.CUBOZOA.mob, 0.7, 0.15)
+        .build();
 
     var genSettingsBuilder = new BiomeGenerationSettings.Builder(features, carvers)
         .addFeature(Decoration.RAW_GENERATION, LighterEndPlacedFeatures.GEYSER)
