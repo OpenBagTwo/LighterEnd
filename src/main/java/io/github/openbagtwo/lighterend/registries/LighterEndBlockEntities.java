@@ -101,10 +101,7 @@ public class LighterEndBlockEntities {
           LighterEndBlocks.SANDY_JADESTONE.pedestal,
           LighterEndBlocks.VIRID_JADESTONE.pedestal,
           LighterEndBlocks.UMBRALITH.pedestal,
-          LighterEndBlocks.BORNITE.pedestal,
-          LighterEndBlocks.AUROUS_ICE.pedestal,
-          LighterEndBlocks.EMERALD_ICE.pedestal,
-          LighterEndBlocks.FERROUS_ICE.pedestal
+          LighterEndBlocks.BORNITE.pedestal
       ).build(null)
   );
 

@@ -59,10 +59,7 @@ public class BlockLootTableProvider extends FabricBlockLootSubProvider {
         LighterEndBlocks.UMBRELLA.blocks,
         LighterEndBlocks.LOTUS.blocks,
         LighterEndBlocks.GLOWSHROOM.blocks,
-        LighterEndBlocks.DRAGON.blocks,
-        LighterEndBlocks.AUROUS_ICE.blocks,
-        LighterEndBlocks.EMERALD_ICE.blocks,
-        LighterEndBlocks.FERROUS_ICE.blocks
+        LighterEndBlocks.DRAGON.blocks
     )) {
       for (Block block : material) {
         if (block instanceof SlabBlock) {
@@ -156,6 +153,10 @@ public class BlockLootTableProvider extends FabricBlockLootSubProvider {
     for (var chandelier : LighterEndBlocks.COPPER_CHANDELIERS.asList()) {
       dropSelf((Block) chandelier);
     }
+
+    dropSelf(LighterEndBlocks.EMERALD_ICE);
+    dropSelf(LighterEndBlocks.FERROUS_ICE);
+    dropSelf(LighterEndBlocks.AUROUS_ICE);
 
     add(LighterEndBlocks.END_STONE_REDSTONE_ORE, this::createRedstoneOreDrops);
     add(LighterEndBlocks.UMBRALITH_REDSTONE_ORE, this::createRedstoneOreDrops);

@@ -29,7 +29,7 @@ import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
@@ -39,6 +39,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.MapColor;
@@ -58,7 +59,7 @@ public class EndLotus extends Block {
         settings
             .mapColor(MapColor.COLOR_PINK)
             .instrument(NoteBlockInstrument.BASS)
-            .sound(BlockSoundSets.WOOD)
+            .sound(SoundType.WOOD)
             .strength(0.2F)
             .ignitedByLava()
             .pushReaction(PushReaction.POPPED)
@@ -134,7 +135,7 @@ public class EndLotus extends Block {
               .mapColor(MapColor.COLOR_GREEN)
               .instrument(NoteBlockInstrument.BASS)
               .strength(2.0F, 3.0F)
-              .sound(BlockSoundSets.BAMBOO_WOOD)
+              .sound(SoundType.BAMBOO_WOOD)
               .pushReaction(PushReaction.POPPED)
               .noOcclusion()
               .forceSolidOn()
@@ -162,7 +163,7 @@ public class EndLotus extends Block {
 
     @Override
     public FluidState getFluidState(BlockState state) {
-      return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource()
+      return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false)
           : super.getFluidState(state);
     }
 
@@ -236,7 +237,7 @@ public class EndLotus extends Block {
           settings
               .mapColor(MapColor.COLOR_PINK)
               .instabreak()
-              .sound(BlockSoundSets.LILY_PAD)
+              .sound(SoundType.LILY_PAD)
               .noOcclusion()
               .pushReaction(PushReaction.POPPED)
       );
@@ -305,17 +306,12 @@ public class EndLotus extends Block {
 
     @Override
     protected FluidState getFluidState(BlockState state) {
-      return Fluids.WATER.getSource();
+      return Fluids.WATER.getSource(false);
     }
 
     @Override
-    public boolean canPlaceLiquid(
-        @Nullable LivingEntity filler,
-        BlockGetter world,
-        BlockPos pos,
-        BlockState state,
-        FluidState fluid
-    ) {
+    public boolean canPlaceLiquid(@Nullable LivingEntity filler, BlockGetter world, BlockPos pos,
+        BlockState state, Fluid fluid) {
       return false;
     }
 

@@ -22,12 +22,13 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.LiquidBlockContainer;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.MapColor;
@@ -56,7 +57,7 @@ public class EndLily extends Block implements LiquidBlockContainer {
         .noOcclusion()
         .instabreak()
         .offsetType(OffsetType.XZ)
-        .sound(BlockSoundSets.WET_GRASS)
+        .sound(SoundType.WET_GRASS)
         .pushReaction(PushReaction.POPPED)
         .lightLevel((state) -> state.getValue(IS_TOP) ? 13 : 0)
     );
@@ -103,7 +104,7 @@ public class EndLily extends Block implements LiquidBlockContainer {
   @Override
   public FluidState getFluidState(BlockState state) {
     return state.getValue(IS_TOP) ? Fluids.EMPTY.defaultFluidState()
-        : Fluids.WATER.getSource();
+        : Fluids.WATER.getSource(false);
   }
 
   @Override
@@ -127,13 +128,8 @@ public class EndLily extends Block implements LiquidBlockContainer {
   }
 
   @Override
-  public boolean canPlaceLiquid(
-      @Nullable LivingEntity filler,
-      BlockGetter world,
-      BlockPos pos,
-      BlockState state,
-      FluidState fluid
-  ) {
+  public boolean canPlaceLiquid(@Nullable LivingEntity filler, BlockGetter world, BlockPos pos,
+      BlockState state, Fluid fluid) {
     return false;
   }
 
@@ -166,17 +162,12 @@ public class EndLily extends Block implements LiquidBlockContainer {
 
     @Override
     protected FluidState getFluidState(BlockState state) {
-      return Fluids.WATER.getSource();
+      return Fluids.WATER.getSource(false);
     }
 
     @Override
-    public boolean canPlaceLiquid(
-        @Nullable LivingEntity filler,
-        BlockGetter world,
-        BlockPos pos,
-        BlockState state,
-        FluidState fluid
-    ) {
+    public boolean canPlaceLiquid(@Nullable LivingEntity filler, BlockGetter world, BlockPos pos,
+        BlockState state, Fluid fluid) {
       return false;
     }
 

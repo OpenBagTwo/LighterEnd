@@ -15,7 +15,6 @@ import io.github.openbagtwo.lighterend.blocks.Fur;
 import io.github.openbagtwo.lighterend.blocks.Furnaces;
 import io.github.openbagtwo.lighterend.blocks.GlowshroomCap;
 import io.github.openbagtwo.lighterend.blocks.HydrothermalVent;
-import io.github.openbagtwo.lighterend.blocks.Ice;
 import io.github.openbagtwo.lighterend.blocks.Lumecorn;
 import io.github.openbagtwo.lighterend.blocks.Murkweed;
 import io.github.openbagtwo.lighterend.blocks.Needlegrass;
@@ -64,11 +63,11 @@ import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.RedStoneOreBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TintedParticleLeavesBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.WeatheringCopperCollection;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -82,7 +81,7 @@ public class LighterEndBlocks {
   public static final Block AURORA_CRYSTAL = register("aurora_crystal", AuroraCrystal::new);
   public static final Block ENDER_BLOCK = register("ender_block", settings -> new Block(
       settings.instrument(NoteBlockInstrument.IRON_XYLOPHONE).mapColor(MapColor.WARPED_WART_BLOCK)
-          .strength(5F, 6F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
+          .strength(5F, 6F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
   public static final Material VIOLECITE = new Material("violecite", MapColor.TERRACOTTA_BLACK);
   public static final Block MISSING_TILE = register("missing_tile", settings -> new Block(
       settings.instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
@@ -100,10 +99,9 @@ public class LighterEndBlocks {
       settings -> new RotatedPillarBlock(DragonBone.applySettings(settings)));
   public static Block DRAGON_BONE_STAIRS = register("dragon_bone_stairs",
       settings -> new StairBlock(DRAGON_BONE_BLOCK.defaultBlockState(),
-          DragonBone.applySettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_OUTLINE)));
+          DragonBone.applySettings(settings)));
   public static Block DRAGON_BONE_SLAB = register("dragon_bone_slab",
-      settings -> new SlabBlock(
-          DragonBone.applySettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_BOUNDS)));
+      settings -> new SlabBlock(DragonBone.applySettings(settings)));
 
   public static Block END_MOSS = register("end_moss", EndMoss::new);
 
@@ -182,7 +180,9 @@ public class LighterEndBlocks {
       false
   );
   public static WoodSet TENANEA = new WoodSet(
-      "tenanea", MapColor.TERRACOTTA_YELLOW, MapColor.COLOR_MAGENTA
+      "tenanea",
+      MapColor.TERRACOTTA_YELLOW,
+      MapColor.COLOR_MAGENTA
   );
   public static Block TENANEA_LEAVES = registerSpecialBlockItem(
       "tenanea_leaves",
@@ -254,9 +254,8 @@ public class LighterEndBlocks {
       settings -> new FlowerPotBlock(UMBRELLA_TREE_SAPLING, applyFlowerPotSettings(settings)),
       false
   );
-  public static WoodSet UMBRELLA = new WoodSet(
-      "umbrella", MapColor.COLOR_BLUE, MapColor.COLOR_GREEN
-  );
+  public static WoodSet UMBRELLA = new WoodSet("umbrella", MapColor.COLOR_BLUE,
+      MapColor.COLOR_GREEN);
   public static Block UMBRELLA_MEMBRANE = register("umbrella_membrane", UmbrellaMembrane::new);
 
   public static final Block CHARNIA_CYAN = registerSpecialBlockItem(
@@ -362,9 +361,8 @@ public class LighterEndBlocks {
       )
   );
 
-  public static final WoodSet LOTUS = new WoodSet(
-      "end_lotus", MapColor.COLOR_LIGHT_BLUE, MapColor.COLOR_CYAN
-  );
+  public static final WoodSet LOTUS = new WoodSet("end_lotus", MapColor.COLOR_LIGHT_BLUE,
+      MapColor.COLOR_CYAN);
 
   public static final Block GLOWSHROOM_SAPLING = registerSpecialBlockItem(
       "mossy_glowshroom_sapling",
@@ -384,8 +382,9 @@ public class LighterEndBlocks {
       false
   );
   public static final WoodSet GLOWSHROOM = new WoodSet(
-      "mossy_glowshroom", MapColor.COLOR_GRAY, MapColor.WOOD
-  );
+      "mossy_glowshroom",
+      MapColor.COLOR_GRAY,
+      MapColor.WOOD);
   public static final Block GLOWSHROOM_CAP = register("mossy_glowshroom_cap", GlowshroomCap::new);
   public static final Block GLOWSHROOM_HYMENOPHORE = register(
       "mossy_glowshroom_hymenophore",
@@ -394,7 +393,7 @@ public class LighterEndBlocks {
               .mapColor(MapColor.COLOR_LIGHT_BLUE)
               .strength(1.0F)
               .lightLevel((bs) -> 15)
-              .sound(BlockSoundSets.WART_BLOCK)
+              .sound(SoundType.WART_BLOCK)
       )
   );
   public static final Block GLOWSHROOM_FUR = registerSpecialBlockItem(
@@ -466,7 +465,7 @@ public class LighterEndBlocks {
           settings
               .noCollision()
               .strength(1.0F)
-              .sound(BlockSoundSets.STONE)
+              .sound(SoundType.STONE)
               .pushReaction(PushReaction.POPPED)
       )
   );
@@ -492,7 +491,7 @@ public class LighterEndBlocks {
           .requiresCorrectToolForDrops()
           .pushReaction(PushReaction.POPPED)
           .strength(2.5F)
-          .sound(BlockSoundSets.CHAIN)
+          .sound(SoundType.CHAIN)
   );
 
   public static final WeatheringCopperCollection<Item> COPPER_CHANDELIER_ITEMS = WeatheringCopperCollection.registerItems(
@@ -505,16 +504,51 @@ public class LighterEndBlocks {
       Items::registerBlock
   );
 
-  public static final Ice EMERALD_ICE = new Ice("emerald_ice", MapColor.GRASS);
+  public static final Block EMERALD_ICE = register(
+      "emerald_ice",
+      settings -> new Block(
+          settings
+              .mapColor(MapColor.GRASS)
+              .instrument(NoteBlockInstrument.CHIME)
+              .friction(0.95F)
+              .strength(0.75F)
+              .sound(SoundType.GLASS)
+              .requiresCorrectToolForDrops()
+              .noOcclusion()
+      )
+  );
 
-  public static final Ice FERROUS_ICE = new Ice("ferrous_ice", MapColor.CRIMSON_STEM);
+  public static final Block FERROUS_ICE = register(
+      "ferrous_ice",
+      settings -> new Block(
+          settings
+              .mapColor(MapColor.CRIMSON_STEM)
+              .instrument(NoteBlockInstrument.CHIME)
+              .friction(0.95F)
+              .strength(0.75F)
+              .sound(SoundType.GLASS)
+              .requiresCorrectToolForDrops()
+              .noOcclusion()
+      )
+  );
 
-  public static final Ice AUROUS_ICE = new Ice("aurous_ice", MapColor.SAND);
+  public static final Block AUROUS_ICE = register(
+      "aurous_ice",
+      settings -> new Block(
+          settings
+              .mapColor(MapColor.SAND)
+              .instrument(NoteBlockInstrument.CHIME)
+              .friction(0.95F)
+              .strength(0.75F)
+              .sound(SoundType.GLASS)
+              .requiresCorrectToolForDrops()
+              .noOcclusion()
+      )
+  );
 
   public static final Block END_STONE_REDSTONE_ORE = register(
       "end_stone_redstone_ore",
       settings -> new RedStoneOreBlock(
-          UniformInt.of(1, 5),
           settings
               .mapColor(MapColor.SAND)
               .strength(4.5F, 9.0F)
@@ -528,7 +562,6 @@ public class LighterEndBlocks {
   public static final Block UMBRALITH_REDSTONE_ORE = register(
       "umbralith_redstone_ore",
       settings -> new RedStoneOreBlock(
-          UniformInt.of(1, 5),
           settings
               .mapColor(MapColor.COLOR_BLACK)
               .strength(4.5F, 9.0F)
@@ -644,9 +677,8 @@ public class LighterEndBlocks {
       settings -> new FlowerPotBlock(DRAGON_SAPLING, applyFlowerPotSettings(settings)),
       false
   );
-  public static WoodSet DRAGON = new WoodSet(
-      "dragon_tree", MapColor.COLOR_BLACK, MapColor.COLOR_PURPLE
-  );
+  public static WoodSet DRAGON = new WoodSet("dragon_tree", MapColor.COLOR_BLACK,
+      MapColor.COLOR_PURPLE);
   public static Block DRAGON_LEAVES = registerSpecialBlockItem(
       "dragon_tree_leaves",
       settings -> new TintedParticleLeavesBlock(
@@ -753,91 +785,47 @@ public class LighterEndBlocks {
 
       baseBlock = register(baseName, settings -> new Block(applySettings(settings)));
       baseStairs = register(baseName + "_stairs",
-          settings -> new StairBlock(
-              baseBlock.defaultBlockState(),
-              applySettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_OUTLINE))
-      );
-      baseSlab = register(baseName + "_slab", settings -> new SlabBlock(
-          applySettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_BOUNDS)));
-      baseWall = register(
-          baseName + "_wall",
-          settings -> new WallBlock(applySettings(settings).forceSolidOn())
-      );
+          settings -> new StairBlock(baseBlock.defaultBlockState(), applySettings(settings)));
+      baseSlab = register(baseName + "_slab", settings -> new SlabBlock(applySettings(settings)));
+      baseWall = register(baseName + "_wall", settings -> new WallBlock(applySettings(settings)));
 
       bricks = register(baseName + "_bricks", settings -> new Block(applySettings(settings)));
-      brickStairs = register(
-          baseName + "_brick_stairs",
-          settings -> new StairBlock(
-              bricks.defaultBlockState(),
-              applySettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_OUTLINE))
-      );
-      brickSlab = register(
-          baseName + "_brick_slab",
-          settings -> new SlabBlock(
-              applySettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_BOUNDS)
-          )
-      );
+      brickStairs = register(baseName + "_brick_stairs",
+          settings -> new StairBlock(bricks.defaultBlockState(), applySettings(settings)));
+      brickSlab = register(baseName + "_brick_slab",
+          settings -> new SlabBlock(applySettings(settings)));
       brickWall = register(baseName + "_brick_wall",
           settings -> new WallBlock(applySettings(settings)));
 
       polished = register(baseName + "_polished", settings -> new Block(applySettings(settings)));
       polishedStairs = register(baseName + "_polished_stairs",
-          settings -> new StairBlock(
-              polished.defaultBlockState(),
-              applySettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_OUTLINE)
-          )
-      );
-      polishedSlab = register(
-          baseName + "_polished_slab",
-          settings -> new SlabBlock(
-              applySettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_BOUNDS)
-          )
-      );
-      polishedWall = register(
-          baseName + "_polished_wall",
-          settings -> new WallBlock(applySettings(settings).forceSolidOn())
-      );
+          settings -> new StairBlock(polished.defaultBlockState(), applySettings(settings)));
+      polishedSlab = register(baseName + "_polished_slab",
+          settings -> new SlabBlock(applySettings(settings)));
+      polishedWall = register(baseName + "_polished_wall",
+          settings -> new WallBlock(applySettings(settings)));
 
       tiles = register(baseName + "_tiles", settings -> new Block(applySettings(settings)));
-      tileStairs = register(
-          baseName + "_tile_stairs",
-          settings -> new StairBlock(
-              tiles.defaultBlockState(),
-              applySettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_OUTLINE)
-          )
-      );
-      tileSlab = register(
-          baseName + "_tile_slab",
-          settings -> new SlabBlock(
-              applySettings(settings).isViewBlocking(Blocks.NEAR_PLANE_INTERSECTS_BOUNDS)
-          )
-      );
-      tileWall = register(
-          baseName + "_tile_wall",
-          settings -> new WallBlock(applySettings(settings).forceSolidOn())
-      );
+      tileStairs = register(baseName + "_tile_stairs",
+          settings -> new StairBlock(tiles.defaultBlockState(), applySettings(settings)));
+      tileSlab = register(baseName + "_tile_slab",
+          settings -> new SlabBlock(applySettings(settings)));
+      tileWall = register(baseName + "_tile_wall",
+          settings -> new WallBlock(applySettings(settings)));
 
       pillar = register(baseName + "_pillar",
           settings -> new RotatedPillarBlock(applySettings(settings)));
       button = register(baseName + "_button",
-          settings -> new ButtonBlock(
-              BlockSetType.POLISHED_BLACKSTONE,
-              30,
-              settings.noCollision().strength(0.5F).pushReaction(PushReaction.POPPED)
-          )
-      );
-      pressurePlate = register(
-          baseName + "_pressure_plate",
-          settings -> new PressurePlateBlock(
-              BlockSetType.POLISHED_BLACKSTONE,
+          settings -> new ButtonBlock(BlockSetType.POLISHED_BLACKSTONE, 30,
+              settings.noCollision().strength(0.5F).pushReaction(PushReaction.POPPED)));
+      pressurePlate = register(baseName + "_pressure_plate",
+          settings -> new PressurePlateBlock(BlockSetType.POLISHED_BLACKSTONE,
               settings.mapColor(mapColor)
                   .forceSolidOn()
                   .instrument(NoteBlockInstrument.BASEDRUM)
                   .noCollision()
                   .strength(0.5F)
-                  .pushReaction(PushReaction.POPPED)
-          )
-      );
+                  .pushReaction(PushReaction.POPPED)));
       pedestal = register(baseName + "_pedestal",
           settings -> new Pedestal(applySettings(settings))
       );
@@ -848,9 +836,7 @@ public class LighterEndBlocks {
     }
 
     public Properties applySettings(Properties settings) {
-      return settings
-          .instrument(NoteBlockInstrument.BASEDRUM)
-          .requiresCorrectToolForDrops()
+      return settings.instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
           .strength(3.0F, 9.0F)
           .mapColor(this.mapColor);
     }
@@ -860,7 +846,7 @@ public class LighterEndBlocks {
     return settings
         .strength(0.2F)
         .randomTicks()
-        .sound(BlockSoundSets.GRASS)
+        .sound(SoundType.GRASS)
         .noOcclusion()
         .isValidSpawn(Blocks::ocelotOrParrot)
         .isSuffocating(Blocks::never)
